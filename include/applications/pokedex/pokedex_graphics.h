@@ -108,6 +108,8 @@ void PokemonGraphics_SetCharCenterXY(PokedexGraphicData *pokedexGraphicData, int
 PokemonSprite *PokemonGraphics_GetPokemonChar(const PokedexGraphicData *pokedexGraphicData);
 void PokedexGraphics_SetPokemonCharHide(const PokedexGraphicData *pokedexGraphicData, BOOL unhidden);
 void PokedexGraphics_LoadPokemonSprite(PokedexGraphicData *pokedexGraphicData, enum Species species, int gender, int face, int shiny, u8 form, u32 personality, int x, int y, int spriteIndex);
+void PokedexGraphics_SetPreviewPalette(PokedexGraphicData *graphics, int species, BOOL shiny, int spriteIndex);
+void PokedexGraphics_DrawShinyLabel(PokedexGraphicData *graphics, BOOL shiny, enum HeapID heapID);
 void PokemonGraphics_SetSpriteCenterXY(PokedexGraphicData *pokedexGraphicData, int x, int y, int spriteIndex);
 void PokemonGraphics_GetSpriteCenterXY(PokedexGraphicData *pokedexGraphicData, int *x, int *y, int spriteIndex);
 PokemonSprite *PokedexGraphics_GetPokemonSprite(const PokedexGraphicData *pokedexGraphicData, int spriteIndex);

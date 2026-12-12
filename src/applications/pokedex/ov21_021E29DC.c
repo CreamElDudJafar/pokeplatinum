@@ -39,6 +39,27 @@
 #include "res/graphics/pokedex/zukan.naix"
 #include "res/text/bank/pokedex.h"
 
+enum PokedexPageButton {
+    PAGE_BUTTON_INFO,
+    PAGE_BUTTON_AREA,
+    PAGE_BUTTON_CRY,
+    PAGE_BUTTON_SIZE,
+    PAGE_BUTTON_FORMS,
+    PAGE_BUTTON_EXIT,
+    PAGE_BUTTON_NEXT_ANIM,
+    PAGE_BUTTON_BACK_ANIM,
+    PAGE_BUTTON_STATS_ANIM,
+    PAGE_BUTTON_MOVES_ANIM,
+    PAGE_BUTTON_EVO_ANIM,
+    PAGE_BUTTON_DATA_ANIM,
+};
+
+#define PAGE_BUTTON_STATS PAGE_BUTTON_INFO
+#define PAGE_BUTTON_NEXT  PAGE_BUTTON_EXIT
+#define PAGE_BUTTON_BACK  PAGE_BUTTON_FORMS
+#define PAGE_LABEL_STATS  5
+#define PAGE_LABEL_COUNT  1
+
 typedef struct {
     int *unk_00;
     PokedexSortData *unk_04;
@@ -57,7 +78,7 @@ typedef struct {
 
 typedef struct {
     int unk_00;
-    PokedexTextData *unk_04[5];
+    PokedexTextData *unk_04[PAGE_LABEL_COUNT];
     SpriteResource *unk_18[4];
 } UnkStruct_ov21_021E326C;
 
@@ -84,11 +105,14 @@ typedef struct {
     int unk_10;
     PokedexPanelData *unk_14;
     PokedexCursorData *unk_18;
+    BOOL pageButtonHandled;
 } UnkStruct_ov21_021E37B4;
 
 typedef struct {
     Sprite *unk_00[6];
     SpriteResource *unk_18[4];
+    BOOL buttonsInitialized;
+    BOOL expandedPage;
 } UnkStruct_ov21_021E3900;
 
 static UnkStruct_ov21_021E2BA8 *ov21_021E2A5C(enum HeapID heapID, PokedexApp *param1);
@@ -119,7 +143,7 @@ static void ov21_021E326C(UnkStruct_ov21_021E326C *param0);
 static void ov21_021E331C(UnkStruct_ov21_021E326C *param0, int param1);
 static void ov21_021E3270(PokedexGraphicData **param0, UnkStruct_ov21_021E326C *param1, enum HeapID heapID);
 static void ov21_021E3304(UnkStruct_ov21_021E326C *param0);
-static void ov21_021E3FC0(UnkStruct_ov21_021E326C *param0, int param1, int param2);
+static void SetPageLabel(PokedexGraphicData **graphics, UnkStruct_ov21_021E326C *panel, int tab, enum HeapID heapID);
 static void ov21_021E3BE0(UnkStruct_ov21_021E326C *param0);
 static void ov21_021E3BFC(UnkStruct_ov21_021E326C *param0);
 static UnkStruct_ov21_021E342C *ov21_021E33C4(enum HeapID heapID, PokedexApp *param1);
@@ -163,6 +187,9 @@ static void ov21_021E3BC0(UnkStruct_ov21_021E3900 *param0);
 static void ov21_021E3FE4(UnkStruct_ov21_021E3900 *param0, const UnkStruct_ov21_021E342C *param1);
 static void ov21_021E3BD8(UnkStruct_ov21_021E3900 *param0, PokedexGraphicData **param1, int param2);
 static void ov21_021E3BDC(UnkStruct_ov21_021E3900 *param0);
+static void SwitchExpandedPage(UnkStruct_ov21_021E37B4 *panel, UnkStruct_ov21_021E342C *state, BOOL expanded);
+static BOOL SelectExpandedPageButton(UnkStruct_ov21_021E37B4 *panel, UnkStruct_ov21_021E342C *state, int button);
+static void UpdateExpandedPageCursor(UnkStruct_ov21_021E37B4 *panel, const UnkStruct_ov21_021E342C *state);
 
 void ov21_021E29DC(PokedexScreenManager *param0, PokedexApp *param1, enum HeapID heapID)
 {
@@ -345,6 +372,7 @@ static int ov21_021E2C5C(PokedexDataManager *dataMan, void *data)
     UnkStruct_ov21_021E2BA8 *v0 = data;
 
     v0->unk_08 = 0;
+    v0->unk_10->expandedPage = FALSE;
     return 1;
 }
 
@@ -389,11 +417,11 @@ static int ov21_021E2D10(void *graphics, PokedexGraphicsManager *graphicsMan, co
 {
     const UnkStruct_ov21_021E2BA8 *v0 = data;
     UnkStruct_ov21_021E326C *v3 = graphicsMan->pageGraphics;
+    int tab = (v0->unk_10->expandedPage && v0->unk_08 == 0) ? PAGE_LABEL_STATS + v0->unk_10->expandedTab : v0->unk_08;
 
-    if (v3->unk_00 != v0->unk_08) {
-        ov21_021E331C(v3, v0->unk_08);
-        ov21_021E3FC0(v3, v0->unk_08, v3->unk_00);
-        v3->unk_00 = v0->unk_08;
+    if (v3->unk_00 != tab) {
+        ov21_021E331C(v3, tab);
+        SetPageLabel(graphics, v3, tab, graphicsMan->heapID);
     }
 
     return 0;
@@ -611,7 +639,6 @@ static void ov21_021E3080(PokedexGraphicData **param0, UnkStruct_ov21_021E326C *
     ov21_021E3178(param0, param1, heapID);
     ov21_021E3268(param0, param1, heapID);
     ov21_021E3270(param0, param1, heapID);
-    ov21_021E3FC0(param1, 0, 1);
 }
 
 static void ov21_021E30BC(PokedexGraphicData **param0, UnkStruct_ov21_021E326C *param1)
@@ -687,11 +714,14 @@ static void ov21_021E326C(UnkStruct_ov21_021E326C *param0)
 
 static void ov21_021E3270(PokedexGraphicData **param0, UnkStruct_ov21_021E326C *param1, enum HeapID heapID)
 {
+    static const int labels[] = {
+        pl_msg_pokedex_info, pl_msg_pokedex_area, pl_msg_pokedex_cry, pl_msg_pokedex_size, pl_msg_pokedex_forms,
+        pl_msg_pokedex_stats, pl_msg_pokedex_moves, pl_msg_pokedex_evo, pl_msg_pokedex_data,
+    };
     Window *v0;
     PokedexDisplayBox displayBox;
     PokedexGraphicData *v2 = *param0;
     int v3;
-    int v4;
 
     displayBox.textMan = v2->textMan;
     displayBox.paletteProxy = SpriteTransfer_GetPaletteProxy(param1->unk_18[1], NULL);
@@ -705,26 +735,20 @@ static void ov21_021E3270(PokedexGraphicData **param0, UnkStruct_ov21_021E326C *
 
     v3 = PlttTransfer_GetPlttOffset(displayBox.paletteProxy, NNS_G2D_VRAM_TYPE_2DMAIN);
 
-    for (v4 = 0; v4 < 5; v4++) {
-        v0 = PokedexTextManager_NewWindow(v2->textMan, 8, 2);
-
-        PokedexTextManager_DisplayMessage(v2->textMan, v0, TEXT_BANK_POKEDEX, pl_msg_pokedex_info + v4, 0, 0);
-
-        displayBox.window = v0;
-        param1->unk_04[v4] = PokedexTextManager_NextTextData(&displayBox);
-
-        sub_02012A60(param1->unk_04[v4]->fontOAM, v3);
-        sub_020129D0(param1->unk_04[v4]->fontOAM, 0);
-
-        PokedexTextManager_FreeWindow(v0);
-    }
+    v0 = PokedexTextManager_NewWindow(v2->textMan, 8, 2);
+    PokedexTextManager_DisplayMessage(v2->textMan, v0, TEXT_BANK_POKEDEX, labels[param1->unk_00], 0, 0);
+    displayBox.window = v0;
+    param1->unk_04[0] = PokedexTextManager_NextTextData(&displayBox);
+    sub_02012A60(param1->unk_04[0]->fontOAM, v3);
+    sub_020129D0(param1->unk_04[0]->fontOAM, TRUE);
+    PokedexTextManager_FreeWindow(v0);
 }
 
 static void ov21_021E3304(UnkStruct_ov21_021E326C *param0)
 {
     int v0;
 
-    for (v0 = 0; v0 < 5; v0++) {
+    for (v0 = 0; v0 < PAGE_LABEL_COUNT; v0++) {
         PokedexTextManager_FreeTextData(param0->unk_04[v0]);
     }
 }
@@ -901,6 +925,19 @@ static int ov21_021E34AC(PokedexDataManager *dataMan, void *data)
         ov21_021E3C2C(v0);
         ov21_021E3EEC(v1, v0);
         ov21_021E3724(v0);
+        UpdateExpandedPageCursor(v1, v0);
+
+        if (!v0->unk_2C && !gSystem.touchHeld) {
+            if (!v0->unk_04->unk_10->expandedPage && (gSystem.pressedKeys & PAD_BUTTON_R)) {
+                SwitchExpandedPage(v1, v0, TRUE);
+                return 0;
+            }
+
+            if (v0->unk_04->unk_10->expandedPage && (gSystem.pressedKeys & PAD_BUTTON_L)) {
+                SwitchExpandedPage(v1, v0, FALSE);
+                return 0;
+            }
+        }
 
         if ((ov21_021D3998(v0->unk_08) == 2) && (v0->unk_30 == 0)) {
             ov21_021E3D48(v1, v0);
@@ -968,6 +1005,8 @@ static int ov21_021E35D0(void *graphics, PokedexGraphicsManager *graphicsMan, co
     PokedexGraphicData **v2 = graphics;
     UnkStruct_ov21_021E3900 *v3 = graphicsMan->pageGraphics;
     int v4;
+
+    ov21_021E3FE4(v3, v0);
 
     for (v4 = 0; v4 < 6; v4++) {
         ov21_021D144C(v3->unk_00[v4], v0->unk_0C[v4]);
@@ -1051,7 +1090,7 @@ static void ov21_021E3734(UnkStruct_ov21_021E37B4 *param0, UnkStruct_ov21_021E34
         }
     }
 
-    switch (param1->unk_04->unk_08) {
+    switch (param1->unk_04->unk_10->expandedPage ? param1->unk_04->unk_10->expandedTab : param1->unk_04->unk_08) {
     case 0:
         if (param1->unk_0C[0] != 2) {
             param1->unk_0C[0] = 1;
@@ -1097,13 +1136,27 @@ static void ov21_021E37CC(u32 param0, enum TouchScreenButtonState param1, void *
     UnkStruct_ov21_021E37B4 *v2 = v0->unk_04;
     UnkStruct_ov21_021E2BA8 *v3 = v1->unk_04;
 
+    if (param1 == TOUCH_BUTTON_HELD && v2->pageButtonHandled) {
+        return;
+    }
+
+    if (!v3->unk_10->expandedPage && param0 == PAGE_BUTTON_FORMS && !PokedexSort_CanDetectForms(v1->unk_08)) {
+        return;
+    }
+
     v1->unk_0C[param0] = param1;
 
     switch (param1) {
     case TOUCH_BUTTON_PRESSED:
         v2->unk_10 = 0;
+        v2->pageButtonHandled = FALSE;
         break;
     case TOUCH_BUTTON_HELD:
+        if (SelectExpandedPageButton(v2, v1, param0)) {
+            v2->pageButtonHandled = TRUE;
+            break;
+        }
+
         PokedexPanel_Move(v2->unk_14, 2, param0);
 
         switch (param0) {
@@ -1312,7 +1365,7 @@ static void ov21_021E3BE0(UnkStruct_ov21_021E326C *param0)
 {
     int v0;
 
-    for (v0 = 0; v0 < 5; v0++) {
+    for (v0 = 0; v0 < PAGE_LABEL_COUNT; v0++) {
         sub_02012AF0(param0->unk_04[v0]->fontOAM, GX_OAM_MODE_XLU);
     }
 }
@@ -1321,7 +1374,7 @@ static void ov21_021E3BFC(UnkStruct_ov21_021E326C *param0)
 {
     int v0;
 
-    for (v0 = 0; v0 < 5; v0++) {
+    for (v0 = 0; v0 < PAGE_LABEL_COUNT; v0++) {
         sub_02012AF0(param0->unk_04[v0]->fontOAM, GX_OAM_MODE_NORMAL);
     }
 }
@@ -1387,6 +1440,7 @@ static void ov21_021E3C6C(UnkStruct_ov21_021E37B4 *param0, UnkStruct_ov21_021E34
 
     param0->unk_14 = PokedexPanel_Alloc(heapID);
     PokedexPanel_New(param0->unk_14, param0->unk_18, 6, 1);
+    UpdateExpandedPageCursor(param0, param1);
 }
 
 static void ov21_021E3D48(UnkStruct_ov21_021E37B4 *param0, UnkStruct_ov21_021E342C *param1)
@@ -1406,6 +1460,10 @@ static void ov21_021E3D48(UnkStruct_ov21_021E37B4 *param0, UnkStruct_ov21_021E34
     }
 
     if (gSystem.pressedKeys & PAD_BUTTON_A) {
+        if (SelectExpandedPageButton(param0, param1, PokedexPanel_GetCurrentButton(param0->unk_14))) {
+            return;
+        }
+
         switch (PokedexPanel_GetCurrentButton(param0->unk_14)) {
         case 0:
             if (v0->unk_08 != 0) {
@@ -1459,6 +1517,67 @@ static void ov21_021E3D48(UnkStruct_ov21_021E37B4 *param0, UnkStruct_ov21_021E34
             Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
             break;
         }
+    }
+}
+
+static void SwitchExpandedPage(UnkStruct_ov21_021E37B4 *panel, UnkStruct_ov21_021E342C *state, BOOL expanded)
+{
+    UnkStruct_ov21_021E2BA8 *main = state->unk_04;
+
+    main->unk_10->expandedPage = expanded;
+    InfoMain_SelectExpandedTab(main->unk_10, INFOMAIN_EXPANDED_STATS);
+    InfoMain_SetEntryOffset(main->unk_10, 0);
+    ov21_021E3C18(state, PAGE_BUTTON_INFO, main->unk_08);
+    UpdateExpandedPageCursor(panel, state);
+    ov21_021E3E8C(panel, state);
+    Sound_PlayEffect(SEQ_SE_DP_DENSI06_sseq);
+}
+
+static BOOL SelectExpandedPageButton(UnkStruct_ov21_021E37B4 *panel, UnkStruct_ov21_021E342C *state, int button)
+{
+    if (state->unk_04->unk_10->expandedPage) {
+        if (button == PAGE_BUTTON_BACK) {
+            SwitchExpandedPage(panel, state, FALSE);
+        } else if (button >= PAGE_BUTTON_INFO && button <= PAGE_BUTTON_SIZE) {
+            InfoMainState *info = state->unk_04->unk_10;
+            enum InfoMainExpandedTab tab = (enum InfoMainExpandedTab)button;
+
+            if (info->expandedTab == tab && tab == INFOMAIN_EXPANDED_MOVES) {
+                InfoMain_CycleMoveCategory(info);
+            } else {
+                InfoMain_SelectExpandedTab(info, tab);
+            }
+
+            PokedexPanel_Move(panel->unk_14, 4, button);
+            state->unk_0C[button] = 2;
+            Sound_PlayEffect(SEQ_SE_DP_DENSI06_sseq);
+        }
+
+        return button != PAGE_BUTTON_EXIT;
+    }
+
+    if (button == PAGE_BUTTON_NEXT) {
+        SwitchExpandedPage(panel, state, TRUE);
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
+static void UpdateExpandedPageCursor(UnkStruct_ov21_021E37B4 *panel, const UnkStruct_ov21_021E342C *state)
+{
+    BOOL expanded = state->unk_04->unk_10->expandedPage;
+    int i;
+
+    for (i = PAGE_BUTTON_AREA; i <= PAGE_BUTTON_FORMS; i++) {
+        enum CursorMovementType movement = CURSOR_MOVEMENT_SELECT;
+
+        if (!expanded && i == PAGE_BUTTON_FORMS && !PokedexSort_CanDetectForms(state->unk_08)) {
+            movement = CURSOR_MOVEMENT_SKIP;
+        }
+
+        panel->unk_18[i].cursorColMovementType = movement;
+        panel->unk_18[i].cursorRowMovementType = movement;
     }
 }
 
@@ -1563,15 +1682,32 @@ static BOOL ov21_021E3F98(PokedexGraphicData **param0, BOOL param1)
     return 0;
 }
 
-static void ov21_021E3FC0(UnkStruct_ov21_021E326C *param0, int param1, int param2)
+static void SetPageLabel(PokedexGraphicData **graphics, UnkStruct_ov21_021E326C *panel, int tab, enum HeapID heapID)
 {
-    sub_020129D0(param0->unk_04[param2]->fontOAM, 0);
-    sub_020129D0(param0->unk_04[param1]->fontOAM, 1);
+    PokedexTextManager_FreeTextData(panel->unk_04[0]);
+    panel->unk_00 = tab;
+    ov21_021E3270(graphics, panel, heapID);
+    sub_02012AF0(panel->unk_04[0]->fontOAM, GX_OAM_MODE_NORMAL);
 }
 
 static void ov21_021E3FE4(UnkStruct_ov21_021E3900 *param0, const UnkStruct_ov21_021E342C *param1)
 {
-    if (PokedexSort_CanDetectForms(param1->unk_08) == 0) {
-        Sprite_SetDrawFlag(param0->unk_00[4], FALSE);
+    BOOL expanded = param1->unk_04->unk_10->expandedPage;
+
+    if (!param0->buttonsInitialized || param0->expandedPage != expanded) {
+        Sprite_SetAnim(param0->unk_00[PAGE_BUTTON_STATS], expanded ? PAGE_BUTTON_STATS_ANIM : PAGE_BUTTON_INFO);
+        Sprite_SetAnim(param0->unk_00[PAGE_BUTTON_AREA], expanded ? PAGE_BUTTON_MOVES_ANIM : PAGE_BUTTON_AREA);
+        Sprite_SetAnim(param0->unk_00[PAGE_BUTTON_CRY], expanded ? PAGE_BUTTON_EVO_ANIM : PAGE_BUTTON_CRY);
+        Sprite_SetAnim(param0->unk_00[PAGE_BUTTON_SIZE], expanded ? PAGE_BUTTON_DATA_ANIM : PAGE_BUTTON_SIZE);
+        Sprite_SetAnim(param0->unk_00[PAGE_BUTTON_FORMS], expanded ? PAGE_BUTTON_BACK_ANIM : PAGE_BUTTON_FORMS);
+        Sprite_SetAnim(param0->unk_00[PAGE_BUTTON_EXIT], expanded ? PAGE_BUTTON_EXIT : PAGE_BUTTON_NEXT_ANIM);
+        param0->expandedPage = expanded;
+        param0->buttonsInitialized = TRUE;
     }
+
+    Sprite_SetDrawFlag(param0->unk_00[PAGE_BUTTON_AREA], TRUE);
+    Sprite_SetDrawFlag(param0->unk_00[PAGE_BUTTON_FORMS], expanded || PokedexSort_CanDetectForms(param1->unk_08));
+    Sprite_SetDrawFlag(param0->unk_00[PAGE_BUTTON_CRY], TRUE);
+    Sprite_SetDrawFlag(param0->unk_00[PAGE_BUTTON_SIZE], TRUE);
+    Sprite_SetDrawFlag(param0->unk_00[PAGE_BUTTON_NEXT], TRUE);
 }

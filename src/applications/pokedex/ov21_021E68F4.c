@@ -592,6 +592,7 @@ static void ov21_021E70BC(UnkStruct_ov21_021E6C60 *param0)
 static void ov21_021E70D4(UnkStruct_ov21_021E6C60 *param0, PokedexGraphicData **param1, int param2)
 {
     Window *v0;
+    Window *weightWindow;
     PokedexDisplayBox displayBox;
     SpriteResource *v2;
     PokedexGraphicData *v3 = *param1;
@@ -611,7 +612,8 @@ static void ov21_021E70D4(UnkStruct_ov21_021E6C60 *param0, PokedexGraphicData **
     displayBox.heapID = param2;
 
     v4 = PlttTransfer_GetPlttOffset(displayBox.paletteProxy, NNS_G2D_VRAM_TYPE_2DSUB);
-    v0 = PokedexTextManager_NewWindow(v3->textMan, 12, 2);
+    v0 = PokedexTextManager_NewWindow(v3->textMan, 10, 2);
+    Window_FillTilemap(v0, 0);
     v5 = PokedexTextManager_DisplayMessage(v3->textMan, v0, TEXT_BANK_POKEDEX, pl_msg_pokedex_heightcheck_button, 0, 0);
 
     displayBox.x = -(v5 / 2);
@@ -621,18 +623,19 @@ static void ov21_021E70D4(UnkStruct_ov21_021E6C60 *param0, PokedexGraphicData **
     param0->unk_08[0] = PokedexTextManager_NextTextData(&displayBox);
 
     sub_02012A60(param0->unk_08[0]->fontOAM, v4 + 4);
-    PokedexTextManager_FreeWindow(v0);
 
-    v0 = PokedexTextManager_NewWindow(v3->textMan, 12, 2);
-    v5 = PokedexTextManager_DisplayMessage(v3->textMan, v0, TEXT_BANK_POKEDEX, pl_msg_pokedex_weightcheck_button, 0, 0);
+    weightWindow = PokedexTextManager_NewWindow(v3->textMan, 10, 2);
+    Window_FillTilemap(weightWindow, 0);
+    v5 = PokedexTextManager_DisplayMessage(v3->textMan, weightWindow, TEXT_BANK_POKEDEX, pl_msg_pokedex_weightcheck_button, 0, 0);
 
     displayBox.x = -(v5 / 2);
-    displayBox.window = v0;
+    displayBox.window = weightWindow;
     displayBox.sprite = param0->unk_00[1];
 
     param0->unk_08[1] = PokedexTextManager_NextTextData(&displayBox);
 
     sub_02012A60(param0->unk_08[1]->fontOAM, v4 + 4);
+    PokedexTextManager_FreeWindow(weightWindow);
     PokedexTextManager_FreeWindow(v0);
 }
 

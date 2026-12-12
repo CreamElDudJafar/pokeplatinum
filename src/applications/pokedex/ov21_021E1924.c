@@ -21,7 +21,10 @@
 
 #include "bg_window.h"
 #include "brightness_controller.h"
+#include "font.h"
+#include "hardware_palette.h"
 #include "heap.h"
+#include "message.h"
 #include "narc.h"
 #include "pltt_transfer.h"
 #include "sound_playback.h"
@@ -30,6 +33,7 @@
 #include "sprite_transfer.h"
 #include "sprite_util.h"
 #include "system.h"
+#include "text.h"
 #include "touch_screen.h"
 #include "touch_screen_actions.h"
 #include "unk_02012744.h"
@@ -37,6 +41,31 @@
 
 #include "res/graphics/pokedex/zukan.naix"
 #include "res/text/bank/pokedex.h"
+
+#define MOVE_PANEL_X         32
+#define MOVE_PANEL_Y         56
+#define MOVE_PANEL_WIDTH     24
+#define MOVE_PANEL_HEIGHT    16
+#define MOVE_PANEL_BASE_TILE 128
+#define MOVE_PANEL_PALETTE   15
+#define MOVE_BUTTON_WIDTH    88
+#define MOVE_BUTTON_HEIGHT   24
+#define MOVE_BUTTON_X        4
+#define MOVE_BUTTON_Y        4
+#define MOVE_BUTTON_COL_STEP 96
+#define MOVE_BUTTON_ROW_STEP 30
+
+enum MovePanelButton {
+    MOVE_BUTTON_LEVEL = 0,
+    MOVE_BUTTON_TMHM,
+    MOVE_BUTTON_TUTOR,
+    MOVE_BUTTON_EGG,
+    MOVE_BUTTON_FORM,
+    MOVE_BUTTON_VIEW,
+    MOVE_BUTTON_PREV,
+    MOVE_BUTTON_NEXT,
+    MOVE_BUTTON_COUNT,
+};
 
 typedef struct {
     int *unk_00;
@@ -60,6 +89,7 @@ typedef struct {
     int unk_14[8];
     int unk_34;
     u32 unk_38;
+    BOOL expandedPage;
 } UnkStruct_ov21_021E1E74;
 
 typedef struct {
@@ -71,6 +101,13 @@ typedef struct {
     int unk_80[8];
     void *unk_A0[8];
     u32 unk_C0;
+    Window movePanel;
+    BOOL movePanelActive;
+    enum InfoMainExpandedTab movePanelTab;
+    enum PokedexMoveCategory movePanelCategory;
+    enum PokedexMoveView movePanelView;
+    BOOL movePanelHasFormMoves;
+    u16 savedPalette[16];
 } UnkStruct_ov21_021E2588;
 
 static UnkStruct_ov21_021E1A7C *ov21_021E199C(enum HeapID heapID, PokedexApp *param1);
@@ -112,6 +149,12 @@ static void ov21_021E275C(UnkStruct_ov21_021E1E74 *param0, UnkStruct_ov21_021E1A
 static void ov21_021E27C0(UnkStruct_ov21_021E1E74 *param0, UnkStruct_ov21_021E1A7C *param1, int param2, int param3);
 static void ov21_021E2864(UnkStruct_ov21_021E1E74 *param0, UnkStruct_ov21_021E1A7C *param1);
 static void ov21_021E28A8(UnkStruct_ov21_021E1E74 *param0);
+
+static BOOL IsMovesTab(const InfoMainState *info);
+static BOOL HasExpandedPanel(const InfoMainState *info);
+static void HandleMovePanelTouch(UnkStruct_ov21_021E1E74 *panel, InfoMainState *info);
+static void UpdateMovePanel(UnkStruct_ov21_021E2588 *panel, PokedexGraphicData *graphics, const InfoMainState *info, const UnkStruct_ov21_021E1E74 *data, enum HeapID heapID);
+static void RemoveMovePanel(UnkStruct_ov21_021E2588 *panel, PokedexGraphicData *graphics, enum HeapID heapID);
 
 static u32 const Unk_ov21_021E9D80[(7 - 2 + 1)] = {
     28 << FX32_SHIFT,
@@ -266,6 +309,7 @@ static int ov21_021E1AD0(PokedexDataManager *dataMan, void *data)
     v1->unk_10 = 0;
 
     ov21_021E1D40(v1, v0, dataMan->heapID);
+    v1->expandedPage = v0->unk_08->expandedPage;
     ov21_021E2968(v1, v0);
 
     dataMan->pageData = v1;
@@ -287,6 +331,11 @@ static int ov21_021E1B14(PokedexDataManager *dataMan, void *data)
     }
 
     if (ov21_021E33AC(v0->unk_14)) {
+        if (v1->expandedPage != v0->unk_08->expandedPage) {
+            v1->expandedPage = v0->unk_08->expandedPage;
+            v1->unk_10 = 0;
+            ov21_021E2968(v1, v0);
+        }
         ov21_021E28A8(v1);
         ov21_021E1E00(v1, v0);
         ov21_021E2864(v1, v0);
@@ -322,6 +371,7 @@ static int ov21_021E1B68(void *graphics, PokedexGraphicsManager *graphicsMan, co
     case 1:
         ov21_021E2014(v3, v2, graphicsMan->heapID);
         ov21_021E28D0(v3, v1);
+        UpdateMovePanel(v3, *v2, v0->unk_08, v1, graphicsMan->heapID);
         ov21_021E25F8(v3, v2, v0, 1);
         graphicsMan->state++;
         break;
@@ -349,6 +399,11 @@ static int ov21_021E1BFC(void *graphics, PokedexGraphicsManager *graphicsMan, co
     int v4;
     int v5;
     BOOL v6;
+
+    UpdateMovePanel(v3, *v2, v0->unk_08, v1, graphicsMan->heapID);
+    if (v3->movePanelActive) {
+        return 0;
+    }
 
     if (v3->unk_C0 != v1->unk_38) {
         ov21_021E28D0(v3, v1);
@@ -402,6 +457,7 @@ static int ov21_021E1CB8(void *graphics, PokedexGraphicsManager *graphicsMan, co
         }
         break;
     case 2:
+        RemoveMovePanel(v3, *v2, graphicsMan->heapID);
         ov21_021E2044(v3, v2, graphicsMan->heapID);
         graphicsMan->state++;
         break;
@@ -445,6 +501,11 @@ static void ov21_021E1E00(UnkStruct_ov21_021E1E74 *param0, UnkStruct_ov21_021E1A
     }
 
     TouchScreenActions_HandleAction(param0->unk_00);
+
+    if (HasExpandedPanel(param1->unk_08)) {
+        HandleMovePanelTouch(param0, param1->unk_08);
+        return;
+    }
 
     switch (param0->unk_10) {
     case 0:
@@ -495,6 +556,10 @@ static void ov21_021E1E8C(u32 param0, enum TouchScreenButtonState param1, void *
     UnkStruct_ov21_021E1A7C *v1 = v0->unk_00;
     UnkStruct_ov21_021E1E74 *v2 = v0->unk_04;
     BOOL v3;
+
+    if (HasExpandedPanel(v1->unk_08)) {
+        return;
+    }
 
     v2->unk_14[param0] = param1;
 
@@ -1042,6 +1107,41 @@ static void ov21_021E2864(UnkStruct_ov21_021E1E74 *param0, UnkStruct_ov21_021E1A
 {
     BOOL v0;
 
+    InfoMainState *info = param1->unk_08;
+
+    if (info->expandedPage) {
+        if (gSystem.pressedKeys & PAD_BUTTON_SELECT) {
+            if (InfoMain_CycleForm(info)) {
+                *param1->unk_00 |= (1 << 2);
+                info->animationMode = ANIM_BLEND;
+                return;
+            }
+        }
+
+        if (info->expandedTab == INFOMAIN_EXPANDED_EVO || info->expandedTab == INFOMAIN_EXPANDED_DATA) {
+            if (gSystem.pressedKeys & PAD_BUTTON_X) {
+                InfoMain_CycleDataPage(info, 1);
+                return;
+            }
+            if (gSystem.pressedKeys & PAD_BUTTON_Y) {
+                InfoMain_CycleDataPage(info, -1);
+                return;
+            }
+        }
+
+        if (info->expandedTab == INFOMAIN_EXPANDED_MOVES) {
+            if (gSystem.pressedKeys & PAD_BUTTON_X) {
+                InfoMain_CycleMoveCategory(info);
+            } else if (gSystem.pressedKeys & PAD_BUTTON_Y) {
+                InfoMain_CycleMoveView(info);
+            } else if (param0->unk_34 != 8) {
+                InfoMain_ScrollMoves(info, param0->unk_34 == 1 ? -1 : 1);
+            }
+
+            return;
+        }
+    }
+
     if (param0->unk_34 != 8) {
         if (param0->unk_34 == 1) {
             v0 = PokedexSort_TakeStep_Loop(param1->unk_04, -1);
@@ -1050,6 +1150,7 @@ static void ov21_021E2864(UnkStruct_ov21_021E1E74 *param0, UnkStruct_ov21_021E1A
         }
 
         if (v0 == 1) {
+            InfoMain_ResetExpandedEntry(info);
             ov21_021E275C(param0, param1, param0->unk_10);
             ov21_021E2968(param0, param1);
             Sound_PlayEffect(SEQ_SE_DP_DENSI06_sseq);
@@ -1119,6 +1220,10 @@ static void ov21_021E2968(UnkStruct_ov21_021E1E74 *param0, UnkStruct_ov21_021E1A
 
     param0->unk_38 = 0;
 
+    if (param1->unk_08->expandedPage) {
+        return;
+    }
+
     for (v1 = 0; v1 < (6 - 1); v1++) {
         v2 = PokedexText_ForeignLanguage(v1);
         v0 = ov21_021D392C(param1->unk_04, v2);
@@ -1143,4 +1248,165 @@ static void ov21_021E29A4(Sprite *param0, int param1, int param2)
     } else {
         Sprite_SetAnim(param0, v0);
     }
+}
+
+static BOOL IsMovesTab(const InfoMainState *info)
+{
+    return info->expandedPage && info->expandedTab == INFOMAIN_EXPANDED_MOVES;
+}
+
+static BOOL HasExpandedPanel(const InfoMainState *info)
+{
+    return info->expandedPage && info->expandedTab != INFOMAIN_EXPANDED_STATS;
+}
+
+static void HandleMovePanelTouch(UnkStruct_ov21_021E1E74 *panel, InfoMainState *info)
+{
+    int i, x, y;
+
+    if (!gSystem.touchPressed) {
+        return;
+    }
+
+    for (i = 0; i < (IsMovesTab(info) ? MOVE_BUTTON_COUNT : 4); i++) {
+        x = MOVE_PANEL_X + MOVE_BUTTON_X + (i % 2) * MOVE_BUTTON_COL_STEP;
+        y = MOVE_PANEL_Y + MOVE_BUTTON_Y + (i / 2) * MOVE_BUTTON_ROW_STEP;
+
+        if (gSystem.touchX < x || gSystem.touchX >= x + MOVE_BUTTON_WIDTH || gSystem.touchY < y || gSystem.touchY >= y + MOVE_BUTTON_HEIGHT) {
+            continue;
+        }
+
+        if (!IsMovesTab(info)) {
+            if (i < 2) {
+                InfoMain_CycleDataPage(info, i == 0 ? -1 : 1);
+            } else {
+                panel->unk_34 = i == 2 ? 1 : 0;
+            }
+        } else if (i < DEX_MOVES_CATEGORY_COUNT) {
+            if (i == DEX_MOVES_FORM && !InfoMain_HasFormMoves(info)) {
+                return;
+            }
+            InfoMain_SelectMoveCategory(info, (enum PokedexMoveCategory)i);
+        } else if (i == MOVE_BUTTON_VIEW) {
+            InfoMain_CycleMoveView(info);
+        } else {
+            panel->unk_34 = i == MOVE_BUTTON_PREV ? 1 : 0;
+        }
+        Sound_PlayEffect(SEQ_SE_DP_DENSI06_sseq);
+        return;
+    }
+}
+
+static void RemoveMovePanel(UnkStruct_ov21_021E2588 *panel, PokedexGraphicData *graphics, enum HeapID heapID)
+{
+    if (!panel->movePanelActive) {
+        return;
+    }
+
+    Window_ClearAndCopyToVRAM(&panel->movePanel);
+    Window_Remove(&panel->movePanel);
+    Bg_LoadPalette(BG_LAYER_SUB_1, panel->savedPalette, sizeof(panel->savedPalette), MOVE_PANEL_PALETTE * 32);
+    PokedexGraphics_LoadGraphicNarcCharacterData(graphics, entry_sub_NCGR_lz, graphics->bgConfig, BG_LAYER_SUB_1, 0, 0, TRUE, heapID);
+    panel->movePanelActive = FALSE;
+}
+
+static void UpdateMovePanel(UnkStruct_ov21_021E2588 *panel, PokedexGraphicData *graphics, const InfoMainState *info, const UnkStruct_ov21_021E1E74 *data, enum HeapID heapID)
+{
+    static const int labels[] = {
+        pl_msg_pokedex_moves_level,
+        pl_msg_pokedex_moves_tm,
+        pl_msg_pokedex_moves_tutor,
+        pl_msg_pokedex_moves_egg,
+        pl_msg_pokedex_moves_form,
+        pl_msg_pokedex_moves_details,
+        pl_msg_pokedex_moves_prev_move,
+        pl_msg_pokedex_moves_next_move,
+    };
+    static const int pageLabels[] = {
+        pl_msg_pokedex_prev_page, pl_msg_pokedex_next_page, pl_msg_pokedex_prev_species, pl_msg_pokedex_next_species,
+    };
+    static const int viewLabels[] = {
+        pl_msg_pokedex_moves_list,
+        pl_msg_pokedex_moves_details,
+        pl_msg_pokedex_moves_contest,
+        pl_msg_pokedex_moves_source,
+    };
+    static const u16 palette[16] = {
+        0,
+        GX_RGB(27, 29, 25),
+        GX_RGB(3, 5, 5),
+        GX_RGB(21, 24, 17),
+        GX_RGB(10, 9, 15),
+        GX_RGB(4, 25, 27),
+        GX_RGB(26, 23, 12),
+        GX_RGB(26, 31, 31),
+    };
+    MessageLoader *loader;
+    String *string;
+    int i, x, y, label, textWidth;
+    BOOL newPanel = !panel->movePanelActive;
+    BOOL hasFormMoves = IsMovesTab(info) && InfoMain_HasFormMoves(info);
+
+    if (!HasExpandedPanel(info)) {
+        if (panel->movePanelActive) {
+            RemoveMovePanel(panel, graphics, heapID);
+            for (i = 0; i < 2; i++) {
+                Sprite_SetDrawFlag(panel->unk_00[i], TRUE);
+                Sprite_SetDrawFlag(panel->unk_50[i], TRUE);
+                sub_020129D0(panel->unk_20[i]->fontOAM, TRUE);
+            }
+            ov21_021E28D0(panel, data);
+        }
+        return;
+    }
+
+    if (newPanel) {
+        MI_CpuCopy16(GetHardwareSubBgPaletteAddress() + MOVE_PANEL_PALETTE * 16, panel->savedPalette, sizeof(panel->savedPalette));
+        Bg_LoadPalette(BG_LAYER_SUB_1, (void *)palette, sizeof(palette), MOVE_PANEL_PALETTE * 32);
+        Window_Init(&panel->movePanel);
+        Window_Add(graphics->bgConfig, &panel->movePanel, BG_LAYER_SUB_1, MOVE_PANEL_X / 8, MOVE_PANEL_Y / 8, MOVE_PANEL_WIDTH, MOVE_PANEL_HEIGHT, MOVE_PANEL_PALETTE, MOVE_PANEL_BASE_TILE);
+        panel->movePanelActive = TRUE;
+        for (i = 0; i < 8; i++) {
+            Sprite_SetDrawFlag(panel->unk_00[i], FALSE);
+            if (panel->unk_50[i] != NULL) {
+                Sprite_SetDrawFlag(panel->unk_50[i], FALSE);
+            }
+            if (panel->unk_20[i] != NULL) {
+                sub_020129D0(panel->unk_20[i]->fontOAM, FALSE);
+            }
+        }
+    } else if (panel->movePanelTab == info->expandedTab && panel->movePanelCategory == info->moveCategory && panel->movePanelView == info->moveView && panel->movePanelHasFormMoves == hasFormMoves) {
+        return;
+    }
+
+    Window_FillTilemap(&panel->movePanel, 3);
+    loader = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_POKEDEX, heapID);
+    string = String_Init(64, heapID);
+
+    for (i = 0; i < (IsMovesTab(info) ? MOVE_BUTTON_COUNT : NELEMS(pageLabels)); i++) {
+        int color = IsMovesTab(info) && i == info->moveCategory ? 6 : 5;
+        if (IsMovesTab(info) && i == DEX_MOVES_FORM && !hasFormMoves) {
+            color = 3;
+        }
+        x = MOVE_BUTTON_X + (i % 2) * MOVE_BUTTON_COL_STEP;
+        y = MOVE_BUTTON_Y + (i / 2) * MOVE_BUTTON_ROW_STEP;
+
+        Window_FillRectWithColor(&panel->movePanel, 4, x + 2, y, MOVE_BUTTON_WIDTH - 4, MOVE_BUTTON_HEIGHT);
+        Window_FillRectWithColor(&panel->movePanel, 4, x, y + 2, MOVE_BUTTON_WIDTH, MOVE_BUTTON_HEIGHT - 4);
+        Window_FillRectWithColor(&panel->movePanel, color, x + 3, y + 2, MOVE_BUTTON_WIDTH - 6, MOVE_BUTTON_HEIGHT - 4);
+        Window_FillRectWithColor(&panel->movePanel, color, x + 2, y + 3, MOVE_BUTTON_WIDTH - 4, MOVE_BUTTON_HEIGHT - 6);
+        Window_FillRectWithColor(&panel->movePanel, 7, x + 4, y + 3, MOVE_BUTTON_WIDTH - 8, 1);
+        label = IsMovesTab(info) ? (i == MOVE_BUTTON_VIEW ? viewLabels[InfoMain_NextMoveView(info)] : labels[i]) : pageLabels[i];
+        MessageLoader_GetString(loader, label, string);
+        textWidth = Font_CalcStringWidth(FONT_SYSTEM, string, 0);
+        Text_AddPrinterWithParamsAndColor(&panel->movePanel, FONT_SYSTEM, string, x + (MOVE_BUTTON_WIDTH - textWidth) / 2, y + 4, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(2, 1, 0), NULL);
+    }
+
+    String_Free(string);
+    MessageLoader_Free(loader);
+    Window_ScheduleCopyToVRAM(&panel->movePanel);
+    panel->movePanelTab = info->expandedTab;
+    panel->movePanelCategory = info->moveCategory;
+    panel->movePanelView = info->moveView;
+    panel->movePanelHasFormMoves = hasFormMoves;
 }

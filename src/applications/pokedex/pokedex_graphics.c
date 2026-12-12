@@ -2,16 +2,22 @@
 
 #include <string.h>
 
+#include "constants/species.h"
+
 #include "bg_window.h"
 #include "font.h"
+#include "genders.h"
 #include "gx_layers.h"
 #include "pokemon.h"
+#include "message.h"
+#include "text.h"
 #include "software_sprite.h"
 #include "sprite_transfer.h"
 #include "sys_task.h"
 #include "unk_02012744.h"
 
 #include "res/graphics/pokedex/zukan.naix"
+#include "res/text/bank/pokedex.h"
 
 static void InitBackgrounds(BgConfig *bgConfig, enum HeapID heapID);
 static void FreeBackgrounds(BgConfig *bgConfig);
@@ -157,6 +163,55 @@ void PokedexGraphics_LoadPokemonSprite(PokedexGraphicData *pokedexGraphicData, e
     }
 
     pokedexGraphicData->pokemonSprite[spriteIndex] = PokemonSpriteManager_CreateSprite(pokedexGraphicData->spriteMan, &spriteTemplate, x, y + yOffset, 0, 0, NULL, NULL);
+}
+
+void PokedexGraphics_SetPreviewPalette(PokedexGraphicData *graphics, int species, BOOL shiny, int spriteIndex)
+{
+    PokemonSprite *sprite = graphics->pokemonSprite[spriteIndex];
+    PokemonSpriteTemplate normalTemplate, shinyTemplate;
+    int delta;
+
+    if (sprite == NULL || species <= SPECIES_NONE || species > NATIONAL_DEX_COUNT) {
+        return;
+    }
+
+    BuildPokemonSpriteTemplate(&normalTemplate, species, GENDER_MALE, FACE_FRONT, FALSE, 0, 0);
+    BuildPokemonSpriteTemplate(&shinyTemplate, species, GENDER_MALE, FACE_FRONT, TRUE, 0, 0);
+    delta = shinyTemplate.palette - normalTemplate.palette;
+    PokemonSprite_GetTemplate(sprite)->palette += shiny ? delta : -delta;
+    sprite->needReloadPltt = TRUE;
+}
+
+static void DrawShinyStar(Window *window, int x, int y)
+{
+    static const u16 rows[] = { 0x010, 0x038, 0x038, 0x1FF, 0x0FE, 0x07C, 0x07C, 0x0EE, 0x082 };
+
+    for (int row = 0; row < NELEMS(rows); row++) {
+        for (int col = 0; col < 9; col++) {
+            if (rows[row] & (1 << (8 - col))) {
+                Window_FillRectWithColor(window, 13, x + col, y + row, 1, 1);
+            }
+        }
+    }
+}
+
+void PokedexGraphics_DrawShinyLabel(PokedexGraphicData *graphics, BOOL shiny, enum HeapID heapID)
+{
+    Window *window = &graphics->window;
+    MessageLoader *loader = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_POKEDEX, heapID);
+    String *string = MessageLoader_GetNewString(loader, pl_msg_pokedex_shiny);
+    int x = 236 - Font_CalcStringWidth(FONT_SYSTEM, string, 0);
+
+    Window_FillRectWithColor(window, 0, 160, 0, 80, 16);
+    Text_AddPrinterWithParamsAndColor(window, FONT_SYSTEM, string, x, 1, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(13, 2, 0), NULL);
+
+    if (shiny) {
+        DrawShinyStar(window, x - 14, 3);
+    }
+
+    String_Free(string);
+    MessageLoader_Free(loader);
+    Window_ScheduleCopyToVRAM(window);
 }
 
 void PokemonGraphics_SetSpriteCenterXY(PokedexGraphicData *pokedexGraphicData, int x, int y, int spriteIndex)

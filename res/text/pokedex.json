@@ -524,6 +524,722 @@
     {
       "id": "pl_msg_pokedex_nonetype",
       "en_US": "- - - -"
+    },
+    {
+      "id": "pl_msg_pokedex_stats",
+      "en_US": "STATS"
+    },
+    {
+      "id": "pl_msg_pokedex_stat_hp",
+      "en_US": "HP"
+    },
+    {
+      "id": "pl_msg_pokedex_stat_atk",
+      "en_US": "Attack"
+    },
+    {
+      "id": "pl_msg_pokedex_stat_def",
+      "en_US": "Defense"
+    },
+    {
+      "id": "pl_msg_pokedex_stat_sp_atk",
+      "en_US": "Sp. Atk"
+    },
+    {
+      "id": "pl_msg_pokedex_stat_sp_def",
+      "en_US": "Sp. Def"
+    },
+    {
+      "id": "pl_msg_pokedex_stat_speed",
+      "en_US": "Speed"
+    },
+    {
+      "id": "pl_msg_pokedex_stat_total",
+      "en_US": "Total"
+    },
+    {
+      "id": "pl_msg_pokedex_moves",
+      "en_US": "MOVES"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_level",
+      "en_US": "Level-up"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_tm",
+      "en_US": "TM/HM"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_tutor",
+      "en_US": "Tutor"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_egg",
+      "en_US": "Egg moves"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_form",
+      "en_US": "Form moves"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_empty",
+      "en_US": "No moves in this list."
+    },
+    {
+      "id": "pl_msg_pokedex_moves_unknown",
+      "en_US": "Catch this Pokémon first."
+    },
+    {
+      "id": "pl_msg_pokedex_moves_controls",
+      "en_US": "X: Cat. Y: View"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_lv",
+      "en_US": "Lv."
+    },
+    {
+      "id": "pl_msg_pokedex_moves_tm_label",
+      "en_US": "TM"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_hm_label",
+      "en_US": "HM"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_route212",
+      "en_US": "Route 212"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_survival",
+      "en_US": "Survival Area"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_snowpoint",
+      "en_US": "Snowpoint City"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_route210",
+      "en_US": "Route 210 (friendship 255)"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_route228",
+      "en_US": "Route 228 (friendship 255)"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_lightball",
+      "en_US": "Light Ball"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_appliance",
+      "en_US": "Appliance"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_physical",
+      "en_US": "Physical"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_special",
+      "en_US": "Special"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_status",
+      "en_US": "Status"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_power",
+      "en_US": "Pwr"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_accuracy",
+      "en_US": "Acc"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_pp",
+      "en_US": "PP"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_priority",
+      "en_US": "Pri"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_appeal",
+      "en_US": "Appeal"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_cool",
+      "en_US": "Cool"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_beauty",
+      "en_US": "Beauty"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_cute",
+      "en_US": "Cute"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_smart",
+      "en_US": "Smart"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_tough",
+      "en_US": "Tough"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_dash",
+      "en_US": "---"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_selected",
+      "en_US": "→"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_slash",
+      "en_US": "/"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_dragonplate",
+      "en_US": "Dragon Plate + friendship 255"
+    },
+    {
+      "id": "pl_msg_pokedex_stat_ev",
+      "en_US": "EV Yield"
+    },
+    {
+      "id": "pl_msg_pokedex_stat_base",
+      "en_US": "Base"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_red",
+      "en_US": "Red"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_blue",
+      "en_US": "Blue"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_yellow",
+      "en_US": "Yellow"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_green",
+      "en_US": "Green"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_list",
+      "en_US": "List"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_details",
+      "en_US": "Details"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_contest",
+      "en_US": "Contest"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_source",
+      "en_US": "Source"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_prev_move",
+      "en_US": "Back"
+    },
+    {
+      "id": "pl_msg_pokedex_moves_next_move",
+      "en_US": "Next"
+    },
+    {
+      "id": "pl_msg_pokedex_evo",
+      "en_US": "EVO"
+    },
+    {
+      "id": "pl_msg_pokedex_data",
+      "en_US": "DATA"
+    },
+    {
+      "id": "pl_msg_pokedex_data_controls",
+      "en_US": "X/Y: Page"
+    },
+    {
+      "id": "pl_msg_pokedex_data_general",
+      "en_US": "General"
+    },
+    {
+      "id": "pl_msg_pokedex_data_other",
+      "en_US": "Traits and items"
+    },
+    {
+      "id": "pl_msg_pokedex_data_exp",
+      "en_US": "EXP yield"
+    },
+    {
+      "id": "pl_msg_pokedex_data_growth",
+      "en_US": "Growth rate"
+    },
+    {
+      "id": "pl_msg_pokedex_data_catch",
+      "en_US": "Catch rate"
+    },
+    {
+      "id": "pl_msg_pokedex_data_friendship",
+      "en_US": "Friendship"
+    },
+    {
+      "id": "pl_msg_pokedex_data_cycles",
+      "en_US": "Egg cycles"
+    },
+    {
+      "id": "pl_msg_pokedex_data_gender",
+      "en_US": "Gender"
+    },
+    {
+      "id": "pl_msg_pokedex_data_flee",
+      "en_US": "Safari flee rate"
+    },
+    {
+      "id": "pl_msg_pokedex_data_ability1",
+      "en_US": "Ability 1"
+    },
+    {
+      "id": "pl_msg_pokedex_data_ability2",
+      "en_US": "Ability 2"
+    },
+    {
+      "id": "pl_msg_pokedex_data_type1",
+      "en_US": "Type 1"
+    },
+    {
+      "id": "pl_msg_pokedex_data_type2",
+      "en_US": "Type 2"
+    },
+    {
+      "id": "pl_msg_pokedex_data_egg1",
+      "en_US": "Egg group 1"
+    },
+    {
+      "id": "pl_msg_pokedex_data_egg2",
+      "en_US": "Egg group 2"
+    },
+    {
+      "id": "pl_msg_pokedex_data_common",
+      "en_US": "Common item"
+    },
+    {
+      "id": "pl_msg_pokedex_data_rare",
+      "en_US": "Rare item"
+    },
+    {
+      "id": "pl_msg_pokedex_data_none",
+      "en_US": "None"
+    },
+    {
+      "id": "pl_msg_pokedex_data_gender_male",
+      "en_US": "Male only"
+    },
+    {
+      "id": "pl_msg_pokedex_data_gender_female",
+      "en_US": "Female only"
+    },
+    {
+      "id": "pl_msg_pokedex_data_genderless",
+      "en_US": "Genderless"
+    },
+    {
+      "id": "pl_msg_pokedex_data_gender_125",
+      "en_US": "12.5% female"
+    },
+    {
+      "id": "pl_msg_pokedex_data_gender_25",
+      "en_US": "25% female"
+    },
+    {
+      "id": "pl_msg_pokedex_data_gender_50",
+      "en_US": "50% female"
+    },
+    {
+      "id": "pl_msg_pokedex_data_gender_75",
+      "en_US": "75% female"
+    },
+    {
+      "id": "pl_msg_pokedex_data_gender_875",
+      "en_US": "87.5% female"
+    },
+    {
+      "id": "pl_msg_pokedex_growth_medium_fast",
+      "en_US": "Medium Fast"
+    },
+    {
+      "id": "pl_msg_pokedex_growth_erratic",
+      "en_US": "Erratic"
+    },
+    {
+      "id": "pl_msg_pokedex_growth_fluctuating",
+      "en_US": "Fluctuating"
+    },
+    {
+      "id": "pl_msg_pokedex_growth_medium_slow",
+      "en_US": "Medium Slow"
+    },
+    {
+      "id": "pl_msg_pokedex_growth_fast",
+      "en_US": "Fast"
+    },
+    {
+      "id": "pl_msg_pokedex_growth_slow",
+      "en_US": "Slow"
+    },
+    {
+      "id": "pl_msg_pokedex_egg_none",
+      "en_US": "None"
+    },
+    {
+      "id": "pl_msg_pokedex_egg_monster",
+      "en_US": "Monster"
+    },
+    {
+      "id": "pl_msg_pokedex_egg_water1",
+      "en_US": "Water 1"
+    },
+    {
+      "id": "pl_msg_pokedex_egg_bug",
+      "en_US": "Bug"
+    },
+    {
+      "id": "pl_msg_pokedex_egg_flying",
+      "en_US": "Flying"
+    },
+    {
+      "id": "pl_msg_pokedex_egg_field",
+      "en_US": "Field"
+    },
+    {
+      "id": "pl_msg_pokedex_egg_fairy",
+      "en_US": "Fairy"
+    },
+    {
+      "id": "pl_msg_pokedex_egg_grass",
+      "en_US": "Grass"
+    },
+    {
+      "id": "pl_msg_pokedex_egg_human",
+      "en_US": "Human-Like"
+    },
+    {
+      "id": "pl_msg_pokedex_egg_water3",
+      "en_US": "Water 3"
+    },
+    {
+      "id": "pl_msg_pokedex_egg_mineral",
+      "en_US": "Mineral"
+    },
+    {
+      "id": "pl_msg_pokedex_egg_amorphous",
+      "en_US": "Amorphous"
+    },
+    {
+      "id": "pl_msg_pokedex_egg_water2",
+      "en_US": "Water 2"
+    },
+    {
+      "id": "pl_msg_pokedex_egg_ditto",
+      "en_US": "Ditto"
+    },
+    {
+      "id": "pl_msg_pokedex_egg_dragon",
+      "en_US": "Dragon"
+    },
+    {
+      "id": "pl_msg_pokedex_egg_undiscovered",
+      "en_US": "Undiscovered"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_controls",
+      "en_US": "X/Y: Page"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_into",
+      "en_US": "Evolves into"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_none",
+      "en_US": "No further evolution."
+    },
+    {
+      "id": "pl_msg_pokedex_evo_level",
+      "en_US": "Level"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_friend",
+      "en_US": "Level up, friendship"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_friend_day",
+      "en_US": "Friendship by day"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_friend_night",
+      "en_US": "Friendship by night"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_trade",
+      "en_US": "Trade"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_trade_item",
+      "en_US": "Trade holding"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_item",
+      "en_US": "Use item"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_atk_gt",
+      "en_US": "Attack higher than Defense"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_atk_eq",
+      "en_US": "Attack equals Defense"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_atk_lt",
+      "en_US": "Attack lower than Defense"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_pid_low",
+      "en_US": "Personality value (Silcoon)"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_pid_high",
+      "en_US": "Personality value (Cascoon)"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_shedinja",
+      "en_US": "Empty party slot + Poké Ball"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_beauty",
+      "en_US": "Level up, Beauty"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_item_male",
+      "en_US": "Use item, male"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_item_female",
+      "en_US": "Use item, female"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_held_day",
+      "en_US": "Level up holding, day"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_held_night",
+      "en_US": "Level up holding, night"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_move",
+      "en_US": "Level up knowing"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_party",
+      "en_US": "Level up with Pokémon:"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_male",
+      "en_US": "Level up, male"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_female",
+      "en_US": "Level up, female"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_magnet",
+      "en_US": "Level up at Mt. Coronet"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_moss",
+      "en_US": "Level up near Moss Rock"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_ice",
+      "en_US": "Level up near Ice Rock"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_unknown",
+      "en_US": "Unknown requirement"
+    },
+    {
+      "id": "pl_msg_pokedex_shiny",
+      "en_US": "SEL: SHINY"
+    },
+    {
+      "id": "pl_msg_pokedex_data_abilities",
+      "en_US": "Abilities"
+    },
+    {
+      "id": "pl_msg_pokedex_data_training",
+      "en_US": "Training and hatching"
+    },
+    {
+      "id": "pl_msg_pokedex_data_exp100",
+      "en_US": "EXP to Lv. 100"
+    },
+    {
+      "id": "pl_msg_pokedex_data_steps",
+      "en_US": "Est. hatch steps"
+    },
+    {
+      "id": "pl_msg_pokedex_data_step_note1",
+      "en_US": "Normal cycle: 255 steps."
+    },
+    {
+      "id": "pl_msg_pokedex_data_step_note2",
+      "en_US": "Dates and abilities may vary."
+    },
+    {
+      "id": "pl_msg_pokedex_evo_family",
+      "en_US": "Evolution"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_from",
+      "en_US": "From:"
+    },
+    {
+      "id": "pl_msg_pokedex_evo_to",
+      "en_US": "To:"
+    },
+    {
+      "id": "pl_msg_pokedex_prev_page",
+      "en_US": "Prev Page"
+    },
+    {
+      "id": "pl_msg_pokedex_next_page",
+      "en_US": "Next Page"
+    },
+    {
+      "id": "pl_msg_pokedex_prev_species",
+      "en_US": "Prev Pokémon"
+    },
+    {
+      "id": "pl_msg_pokedex_next_species",
+      "en_US": "Next Pokémon"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_normal",
+      "en_US": "Normal"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_sunny",
+      "en_US": "Sunny Form"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_rainy",
+      "en_US": "Rainy Form"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_snowy",
+      "en_US": "Snowy Form"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_overcast",
+      "en_US": "Overcast Form"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_sunshine",
+      "en_US": "Sunshine Form"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_type_normal",
+      "en_US": "Normal type"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_type_fighting",
+      "en_US": "Fighting type"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_type_flying",
+      "en_US": "Flying type"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_type_poison",
+      "en_US": "Poison type"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_type_ground",
+      "en_US": "Ground type"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_type_rock",
+      "en_US": "Rock type"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_type_bug",
+      "en_US": "Bug type"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_type_ghost",
+      "en_US": "Ghost type"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_type_steel",
+      "en_US": "Steel type"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_type_fire",
+      "en_US": "Fire type"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_type_water",
+      "en_US": "Water type"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_type_grass",
+      "en_US": "Grass type"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_type_electric",
+      "en_US": "Electric type"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_type_psychic",
+      "en_US": "Psychic type"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_type_ice",
+      "en_US": "Ice type"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_type_dragon",
+      "en_US": "Dragon type"
+    },
+    {
+      "id": "pl_msg_pokedex_preview_type_dark",
+      "en_US": "Dark type"
+    },
+    {
+      "id": "pl_msg_pokedex_shiny_star",
+      "en_US": "★"
+    },
+    {
+      "id": "pl_msg_pokedex_appeal_heart",
+      "en_US": "♥"
+    },
+    {
+      "id": "pl_msg_pokedex_data_common_rate",
+      "en_US": "Common (50%)"
+    },
+    {
+      "id": "pl_msg_pokedex_data_rare_rate",
+      "en_US": "Rare (5%)"
+    },
+    {
+      "id": "pl_msg_pokedex_data_held_guaranteed",
+      "en_US": "Held (100%)"
+    },
+    {
+      "id": "pl_msg_pokedex_form_select",
+      "en_US": "SEL: FORM"
     }
   ]
 }

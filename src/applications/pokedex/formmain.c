@@ -3,8 +3,11 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "constants/forms.h"
 #include "generated/gender_ratios.h"
+#include "generated/pokemon_types.h"
 
+#include "applications/pokedex/infomain.h"
 #include "applications/pokedex/ov21_021E29DC.h"
 #include "applications/pokedex/pokedex_app.h"
 #include "applications/pokedex/pokedex_data_manager.h"
@@ -23,6 +26,7 @@
 #include "pltt_transfer.h"
 #include "pokemon.h"
 #include "sound_playback.h"
+#include "system.h"
 #include "sprite.h"
 #include "sprite_resource.h"
 #include "sprite_transfer.h"
@@ -61,6 +65,9 @@ enum FormCategory {
     FORMCATEGORY_SHAYMIN,
     FORMCATEGORY_GIRATINA,
     FORMCATEGORY_ROTOM,
+    FORMCATEGORY_CASTFORM,
+    FORMCATEGORY_CHERRIM,
+    FORMCATEGORY_ARCEUS,
 };
 
 typedef struct FormMainData {
@@ -70,6 +77,7 @@ typedef struct FormMainData {
     enum FormCategory formCategory;
     int numFormsSeen;
     int formIndex;
+    InfoMainState *infoMain;
 } FormMainData;
 
 typedef struct FormMainGraphics {
@@ -197,6 +205,7 @@ BOOL FormMain_NextForm(PokedexScreenManager *screenMan, int formDelta)
     formMainData->formIndex = NextFormIndex(formMainData->formCategory, formMainData->formIndex, formDelta, formMainData->numFormsSeen);
 
     if (previousFormIndex != formMainData->formIndex) {
+        InfoMain_SetSelectedFormIndex(formMainData->infoMain, formMainData->formIndex);
         return TRUE;
     }
 
@@ -213,6 +222,7 @@ static FormMainData *LoadAppData(enum HeapID heapID, PokedexApp *pokedexApp)
     formMainData->unk_00 = ov21_021D138C(pokedexApp);
     formMainData->sortData = PokedexMain_GetSortData(pokedexApp);
     formMainData->mainScreen = ov21_021D1410(pokedexApp, 5);
+    formMainData->infoMain = ov21_021D1410(pokedexApp, 2)->pageData;
 
     return formMainData;
 }
@@ -258,7 +268,7 @@ static inline int CalcNextFormIndex(int formIndex, int numFormsSeen, int formDel
         }
     } else {
         if (formIndex + formDelta >= 0) {
-            newFormIndex = formDelta;
+            newFormIndex = formIndex + formDelta;
         } else {
             newFormIndex = numFormsSeen - 1;
         }
@@ -279,7 +289,7 @@ static BOOL FormMainDataEnter(PokedexDataManager *dataMan, void *data)
 
     formMainData->formCategory = SpeciesFormCategory(species, formMainData);
     formMainData->numFormsSeen = NumberFormsSeen(species, formMainData);
-    formMainData->formIndex = 0;
+    formMainData->formIndex = InfoMain_SelectedFormIndex(formMainData->infoMain);
 
     return TRUE;
 }
@@ -306,6 +316,7 @@ static BOOL FormMainGraphicsEnter(void *graphics, PokedexGraphicsManager *graphi
         memset(graphicsMan->pageGraphics, 0, sizeof(FormDisplayBox));
         formDisplayBox = graphicsMan->pageGraphics;
         formDisplayBox->formCategory = formMainData->formCategory;
+        formDisplayBox->formIndex = formMainData->formIndex;
         formMainGraphics->boxMoving = FALSE;
         formMainGraphics->boxStationary = FALSE;
         graphicsMan->state++;
@@ -338,6 +349,17 @@ static BOOL FormMainGraphicsUpdate(void *graphics, PokedexGraphicsManager *graph
 
     switch (graphicsMan->state) {
     case 0:
+        if (!dataMan->exit && (gSystem.pressedKeys & PAD_BUTTON_SELECT) && formMainData->formIndex == formDisplayBox->formIndex) {
+            int species = PokedexSort_CurrentSpecies(formMainData->sortData);
+            int i;
+
+            formMainData->infoMain->shinyPreview = !formMainData->infoMain->shinyPreview;
+            for (i = 0; i < NUM_VISIBLE_SPRITES; i++) {
+                PokedexGraphics_SetPreviewPalette(formMainGraphics->graphicData, species, formMainData->infoMain->shinyPreview, i);
+            }
+            PokedexGraphics_DrawShinyLabel(formMainGraphics->graphicData, formMainData->infoMain->shinyPreview, graphicsMan->heapID);
+            Sound_PlayEffect(SEQ_SE_DP_DENSI06_sseq);
+        }
         if (formMainData->formIndex != formDisplayBox->formIndex) {
             formDisplayBox->formIndex = formMainData->formIndex;
             formDisplayBox->boxIndex = (formDisplayBox->boxIndex + 1) % 2;
@@ -413,10 +435,13 @@ static void LoadGraphics(FormDisplayBox *formDisplayBox, FormMainGraphics *formM
     LoadBackgroundTilemaps(formMainGraphics, heapID);
     AnimateSprites(formDisplayBox, formMainGraphics, formMainData, heapID);
     LoadBoxText(formDisplayBox, formMainGraphics, formMainData, heapID, formMainData->formCategory, formMainData->formIndex);
+    PokedexGraphics_DrawShinyLabel(formMainGraphics->graphicData, formMainData->infoMain->shinyPreview, heapID);
 }
 
 static void FreeGraphics(FormDisplayBox *formDisplayBox, FormMainGraphics *formMainGraphics)
 {
+    Window_FillRectWithColor(&formMainGraphics->graphicData->window, 0, 160, 0, 80, 16);
+    Window_ScheduleCopyToVRAM(&formMainGraphics->graphicData->window);
     FreeTextData(formDisplayBox);
     FreeSprites(formDisplayBox);
     FreeBoxSpriteResources(formDisplayBox, formMainGraphics);
@@ -494,9 +519,30 @@ static void DisplayPokemonSprites(FormDisplayBox *formDisplayBox, FormMainGraphi
     case FORMCATEGORY_ROTOM:
         DisplayRotomSprites(formDisplayBox, formMainGraphics, formMainData, species, formIndex, spriteIndex);
         break;
+    case FORMCATEGORY_CASTFORM:
+    case FORMCATEGORY_CHERRIM:
+    case FORMCATEGORY_ARCEUS: {
+        int x, y;
+        int form = formIndex;
+        int gender = PokedexSort_Gender(formMainData->sortData, species, 0);
+
+        if (formCategory == FORMCATEGORY_ARCEUS && form >= TYPE_MYSTERY) {
+            form++;
+        }
+        SpriteEndXY(spriteIndex, &x, &y);
+        PokedexGraphics_LoadPokemonSprite(formMainGraphics->graphicData, species, gender, FACE_FRONT, FALSE, form, 0, x, y, SwapSpriteIndex(formDisplayBox->boxIndex, spriteIndex));
+        SpriteEndXY(spriteIndex + 1, &x, &y);
+        PokedexGraphics_LoadPokemonSprite(formMainGraphics->graphicData, species, gender, FACE_BACK, FALSE, form, 0, x, y, SwapSpriteIndex(formDisplayBox->boxIndex, spriteIndex + 1));
+        break;
+    }
     default:
         GF_ASSERT(FALSE);
         break;
+    }
+
+    if (formMainData->infoMain->shinyPreview) {
+        PokedexGraphics_SetPreviewPalette(formMainGraphics->graphicData, species, TRUE, SwapSpriteIndex(formDisplayBox->boxIndex, spriteIndex));
+        PokedexGraphics_SetPreviewPalette(formMainGraphics->graphicData, species, TRUE, SwapSpriteIndex(formDisplayBox->boxIndex, spriteIndex + 1));
     }
 }
 
@@ -747,6 +793,12 @@ static int SpeciesFormCategory(enum Species species, const FormMainData *formMai
         return FORMCATEGORY_GIRATINA;
     case SPECIES_ROTOM:
         return FORMCATEGORY_ROTOM;
+    case SPECIES_CASTFORM:
+        return FORMCATEGORY_CASTFORM;
+    case SPECIES_CHERRIM:
+        return FORMCATEGORY_CHERRIM;
+    case SPECIES_ARCEUS:
+        return FORMCATEGORY_ARCEUS;
     default:
         break;
     }
@@ -767,6 +819,12 @@ static int NumberFormsSeen(enum Species species, const FormMainData *formMainDat
     case SPECIES_GIRATINA:
     case SPECIES_ROTOM:
         return PokedexSort_NumFormsSeen(formMainData->sortData, species);
+    case SPECIES_CASTFORM:
+        return CASTFORM_FORM_COUNT;
+    case SPECIES_CHERRIM:
+        return CHERRIM_FORM_COUNT;
+    case SPECIES_ARCEUS:
+        return ARCEUS_FORM_COUNT - 1;
     default:
         break;
     }
@@ -1195,7 +1253,17 @@ static int FormMessageID(FormMainGraphics *formMainGraphics, const FormMainData 
     case FORMCATEGORY_ROTOM:
         entryID = RotomFormMessage(formMainGraphics, formMainData, formIndex);
         break;
+    case FORMCATEGORY_CASTFORM:
+        entryID = pl_msg_pokedex_preview_normal + formIndex;
+        break;
+    case FORMCATEGORY_CHERRIM:
+        entryID = pl_msg_pokedex_preview_overcast + formIndex;
+        break;
+    case FORMCATEGORY_ARCEUS:
+        entryID = pl_msg_pokedex_preview_type_normal + formIndex;
+        break;
     default:
+        entryID = BlankMessage(formMainGraphics, formMainData, formIndex);
         break;
     }
 

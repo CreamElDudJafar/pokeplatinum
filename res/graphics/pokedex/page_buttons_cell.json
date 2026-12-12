@@ -1,1786 +1,3816 @@
 {
-	"labelEnabled":	true,
-	"extended":	true,
-	"vramTransferEnabled":	false,
-	"cellCount":	24,
-	"mappingType":	0,
-	"cells":	[{
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+	"labelEnabled": true,
+	"extended": true,
+	"vramTransferEnabled": false,
+	"cellCount": 48,
+	"mappingType": 0,
+	"cells": [
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-2,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -2,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	0,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 0,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	4,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 4,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	20,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 20,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-4,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	0,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 0,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	24,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	40,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-6,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -6,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	0,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 0,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	44,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 44,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	60,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 60,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-4,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	0,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 0,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	24,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	40,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-2,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -2,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	64,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 64,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	4,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 4,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	20,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 20,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-4,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	64,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 64,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	24,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	40,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-6,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -6,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	64,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 64,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	44,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 44,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	60,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 60,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-4,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	64,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 64,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	24,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	40,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-2,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -2,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	68,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 68,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	4,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 4,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	20,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 20,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-4,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	68,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 68,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	24,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	40,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-6,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -6,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	68,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 68,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	44,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 44,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	60,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 60,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-4,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	68,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 68,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	24,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	40,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-2,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -2,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	72,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 72,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	4,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 4,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	20,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 20,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-4,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	72,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 72,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	24,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	40,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-6,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -6,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	72,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 72,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	44,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 44,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	60,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 60,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-4,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	72,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 72,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	24,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	40,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-2,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -2,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	76,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 76,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	4,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 4,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	20,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 20,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-4,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	76,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 76,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	24,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	40,
-						"Priority":	0,
-						"Palette":	0
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 0
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-6,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -6,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	76,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 76,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	44,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 44,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	60,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 60,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-4,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	1
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
 					},
-					"Attr1":	{
-						"XCoordinate":	-15,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	76,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 76,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	24,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	40,
-						"Priority":	0,
-						"Palette":	1
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 1
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-6,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -6,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-8,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -8,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	80,
-						"Priority":	0,
-						"Palette":	2
+					"Attr2": {
+						"CharName": 80,
+						"Priority": 0,
+						"Palette": 2
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	4,
-						"Priority":	0,
-						"Palette":	2
+					"Attr2": {
+						"CharName": 4,
+						"Priority": 0,
+						"Palette": 2
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	20,
-						"Priority":	0,
-						"Palette":	2
+					"Attr2": {
+						"CharName": 20,
+						"Priority": 0,
+						"Palette": 2
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-8,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -8,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-8,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -8,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	80,
-						"Priority":	0,
-						"Palette":	2
+					"Attr2": {
+						"CharName": 80,
+						"Priority": 0,
+						"Palette": 2
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	24,
-						"Priority":	0,
-						"Palette":	2
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 2
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	40,
-						"Priority":	0,
-						"Palette":	2
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 2
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-10,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -10,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-8,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -8,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	80,
-						"Priority":	0,
-						"Palette":	3
+					"Attr2": {
+						"CharName": 80,
+						"Priority": 0,
+						"Palette": 3
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	44,
-						"Priority":	0,
-						"Palette":	3
+					"Attr2": {
+						"CharName": 44,
+						"Priority": 0,
+						"Palette": 3
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	60,
-						"Priority":	0,
-						"Palette":	3
+					"Attr2": {
+						"CharName": 60,
+						"Priority": 0,
+						"Palette": 3
 					}
-				}]
-		}, {
-			"cellAttrs":	{
-				"hFlip":	false,
-				"vFlip":	false,
-				"hvFlip":	false,
-				"boundingRect":	true,
-				"boundingSphereRadius":	7
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
 			},
-			"maxX":	19,
-			"maxY":	15,
-			"minX":	-20,
-			"minY":	-16,
-			"oamCount":	3,
-			"OAM":	[{
-					"Attr0":	{
-						"YCoordinate":	-8,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -8,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-8,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": -8,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	80,
-						"Priority":	0,
-						"Palette":	3
+					"Attr2": {
+						"CharName": 80,
+						"Priority": 0,
+						"Palette": 3
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	0
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
 					},
-					"Attr1":	{
-						"XCoordinate":	-20,
-						"RotationScaling":	0,
-						"Size":	2
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
 					},
-					"Attr2":	{
-						"CharName":	24,
-						"Priority":	0,
-						"Palette":	3
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 3
 					}
-				}, {
-					"Attr0":	{
-						"YCoordinate":	-16,
-						"Rotation":	false,
-						"SizeDisable":	false,
-						"Mode":	0,
-						"Mosaic":	false,
-						"Colours":	16,
-						"Shape":	2
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
 					},
-					"Attr1":	{
-						"XCoordinate":	12,
-						"RotationScaling":	0,
-						"Size":	1
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
 					},
-					"Attr2":	{
-						"CharName":	40,
-						"Priority":	0,
-						"Palette":	3
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 3
 					}
-				}]
-		}],
-	"labels":	["CellAnime1", "CellAnime2", "CellAnime3", "CellAnime4", "CellAnime5", "CellAnime6"],
-	"labelCount":	6
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -2,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 84,
+						"Priority": 0,
+						"Palette": 2
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 4,
+						"Priority": 0,
+						"Palette": 2
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 20,
+						"Priority": 0,
+						"Palette": 2
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 84,
+						"Priority": 0,
+						"Palette": 2
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 2
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 2
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -6,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 84,
+						"Priority": 0,
+						"Palette": 3
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 44,
+						"Priority": 0,
+						"Palette": 3
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 60,
+						"Priority": 0,
+						"Palette": 3
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 84,
+						"Priority": 0,
+						"Palette": 3
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 3
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 3
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -2,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 88,
+						"Priority": 0,
+						"Palette": 2
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 4,
+						"Priority": 0,
+						"Palette": 2
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 20,
+						"Priority": 0,
+						"Palette": 2
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 88,
+						"Priority": 0,
+						"Palette": 2
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 2
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 2
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -6,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 88,
+						"Priority": 0,
+						"Palette": 3
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 44,
+						"Priority": 0,
+						"Palette": 3
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 60,
+						"Priority": 0,
+						"Palette": 3
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 88,
+						"Priority": 0,
+						"Palette": 3
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 3
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 3
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -2,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 92,
+						"Priority": 0,
+						"Palette": 0
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 4,
+						"Priority": 0,
+						"Palette": 0
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 20,
+						"Priority": 0,
+						"Palette": 0
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 92,
+						"Priority": 0,
+						"Palette": 0
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 0
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 0
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -6,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 92,
+						"Priority": 0,
+						"Palette": 1
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 44,
+						"Priority": 0,
+						"Palette": 1
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 60,
+						"Priority": 0,
+						"Palette": 1
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 92,
+						"Priority": 0,
+						"Palette": 1
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 1
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 1
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -2,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 96,
+						"Priority": 0,
+						"Palette": 0
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 4,
+						"Priority": 0,
+						"Palette": 0
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 20,
+						"Priority": 0,
+						"Palette": 0
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 96,
+						"Priority": 0,
+						"Palette": 0
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 0
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 0
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -6,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 96,
+						"Priority": 0,
+						"Palette": 1
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 44,
+						"Priority": 0,
+						"Palette": 1
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 60,
+						"Priority": 0,
+						"Palette": 1
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 96,
+						"Priority": 0,
+						"Palette": 1
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 1
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 1
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -2,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 100,
+						"Priority": 0,
+						"Palette": 0
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 4,
+						"Priority": 0,
+						"Palette": 0
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 20,
+						"Priority": 0,
+						"Palette": 0
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 100,
+						"Priority": 0,
+						"Palette": 0
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 0
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 0
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -6,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 100,
+						"Priority": 0,
+						"Palette": 1
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 44,
+						"Priority": 0,
+						"Palette": 1
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 60,
+						"Priority": 0,
+						"Palette": 1
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 100,
+						"Priority": 0,
+						"Palette": 1
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 1
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 1
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -2,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 104,
+						"Priority": 0,
+						"Palette": 0
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 4,
+						"Priority": 0,
+						"Palette": 0
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 20,
+						"Priority": 0,
+						"Palette": 0
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 104,
+						"Priority": 0,
+						"Palette": 0
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 0
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 0
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -6,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 104,
+						"Priority": 0,
+						"Palette": 1
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 44,
+						"Priority": 0,
+						"Palette": 1
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 60,
+						"Priority": 0,
+						"Palette": 1
+					}
+				}
+			]
+		},
+		{
+			"cellAttrs": {
+				"hFlip": false,
+				"vFlip": false,
+				"hvFlip": false,
+				"boundingRect": true,
+				"boundingSphereRadius": 7
+			},
+			"maxX": 19,
+			"maxY": 15,
+			"minX": -20,
+			"minY": -16,
+			"oamCount": 3,
+			"OAM": [
+				{
+					"Attr0": {
+						"YCoordinate": -4,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 1
+					},
+					"Attr1": {
+						"XCoordinate": -15,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 104,
+						"Priority": 0,
+						"Palette": 1
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 0
+					},
+					"Attr1": {
+						"XCoordinate": -20,
+						"RotationScaling": 0,
+						"Size": 2
+					},
+					"Attr2": {
+						"CharName": 24,
+						"Priority": 0,
+						"Palette": 1
+					}
+				},
+				{
+					"Attr0": {
+						"YCoordinate": -16,
+						"Rotation": false,
+						"SizeDisable": false,
+						"Mode": 0,
+						"Mosaic": false,
+						"Colours": 16,
+						"Shape": 2
+					},
+					"Attr1": {
+						"XCoordinate": 12,
+						"RotationScaling": 0,
+						"Size": 1
+					},
+					"Attr2": {
+						"CharName": 40,
+						"Priority": 0,
+						"Palette": 1
+					}
+				}
+			]
+		}
+	],
+	"labels": [
+		"CellAnime1",
+		"CellAnime2",
+		"CellAnime3",
+		"CellAnime4",
+		"CellAnime5",
+		"CellAnime6",
+		"CellAnime7",
+		"CellAnime8",
+		"CellAnime9",
+		"CellAnime10",
+		"CellAnime11",
+		"CellAnime12"
+	],
+	"labelCount": 12
 }
