@@ -95,6 +95,8 @@ typedef struct TownMapScreenScroll {
     int unused_0C;
 } TownMapScreenScroll;
 
+typedef struct TownMapWildView TownMapWildView;
+
 typedef struct TownMapGraphicsManager {
     int graphicsLoadStage;
     int taskState;
@@ -123,6 +125,8 @@ typedef struct TownMapGraphicsManager {
     Sprite *cursorSprite;
     Sprite *playerSprite;
     SysTask *sysTask;
+    Window wildHint;
+    TownMapWildView *wildView;
 } TownMapGraphicsManager;
 
 typedef struct TownMapAppData TownMapAppData;

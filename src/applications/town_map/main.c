@@ -300,7 +300,7 @@ static void InitBGLayers(TownMapAppData *appData, BgConfig *bgConfig)
             .screenSize = BG_SCREEN_SIZE_256x256,
             .colorMode = GX_BG_COLORMODE_16,
             .screenBase = GX_BG_SCRBASE_0xf800,
-            .charBase = GX_BG_CHARBASE_0x00000,
+            .charBase = GX_BG_CHARBASE_0x10000,
             .bgExtPltt = GX_BG_EXTPLTT_01,
             .priority = 0,
             .areaOver = 0,

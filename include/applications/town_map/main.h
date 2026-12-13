@@ -33,10 +33,12 @@ typedef struct TownMapLocationDescCheckResults {
     u8 landmarkCheckResult : 2;
 } TownMapLocationDescCheckResults;
 
+struct Pokedex;
+
 typedef struct TownMapContext {
     int playerX;
     int playerZ;
-    u8 padding_08[4];
+    const struct Pokedex *pokedex;
     int trainerGender;
     BOOL flyLocationSelected;
     int flyLocationX;

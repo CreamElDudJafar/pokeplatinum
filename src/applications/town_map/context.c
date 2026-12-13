@@ -15,6 +15,7 @@
 #include "map_matrix.h"
 #include "overworld_map_history.h"
 #include "player_avatar.h"
+#include "pokedex.h"
 #include "save_player.h"
 #include "script_manager.h"
 #include "system_flags.h"
@@ -86,6 +87,7 @@ void TownMapContext_Init(FieldSystem *fieldSystem, TownMapContext *ctx, enum Tow
     Location *exitLocation = FieldOverworldState_GetExitLocation(fieldState);
 
     memset(ctx, 0, sizeof(TownMapContext));
+    ctx->pokedex = SaveData_GetPokedex(fieldSystem->saveData);
 
     playerX = PlayerAvatar_GetXPos(fieldSystem->playerAvatar);
     playerZ = PlayerAvatar_GetZPos(fieldSystem->playerAvatar);

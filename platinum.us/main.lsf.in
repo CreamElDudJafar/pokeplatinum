@@ -1313,6 +1313,7 @@ Overlay town_map
 	Object src/applications/town_map/sprites.c
 	Object src/applications/town_map/fly_locations.c
 	Object src/applications/town_map/map_blocks.c
+	Object src/applications/town_map/wild_encounters.c
 }
 
 Overlay journal_display

@@ -194,6 +194,8 @@ with open(block_path, 'wb') as out_blocks, open(flags_path, 'wb') as out_flags:
         out_blocks.write(b.to_block_bytes())
         out_flags.write(b.to_flags_bytes())
 
+text_bank["messages"].extend(town_map_data.get("wild_encounter_messages", []))
+
 with open(text_bank_path, 'w') as text_bank_file:
     json.dump(text_bank, text_bank_file)
 

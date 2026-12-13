@@ -13,6 +13,7 @@
 #include "applications/town_map/fly_locations.h"
 #include "applications/town_map/main.h"
 #include "applications/town_map/map_blocks.h"
+#include "applications/town_map/wild_encounters.h"
 
 #include "bg_window.h"
 #include "font.h"
@@ -112,6 +113,7 @@ BOOL TownMap_FreeGraphics(TownMapAppData *appData)
 {
     TownMapGraphicsManager *graphicsMan = appData->graphicsMan;
 
+    TownMapWild_Free(appData);
     ClearBGLayers(appData);
 
     if (appData->mode != TOWN_MAP_MODE_WALL_MAP) {
@@ -150,6 +152,7 @@ BOOL TownMap_LoadGraphics(TownMapAppData *appData)
         graphicsMan->flyLocations = TownMap_LoadFlyLocations(appData->spriteSystem, appData->spriteMan, appData->context->unlockedFlyLocations, 20, appData->heapID);
         UpdateHoveredLocation(appData);
         UpdateBottomScreenText(appData);
+        TownMapWild_Init(appData);
         graphicsMan->graphicsLoadStage = 0;
         return TRUE;
     }
@@ -206,6 +209,10 @@ BOOL TownMap_HandleInput_Item(TownMapAppData *appData)
 {
     TownMapGraphicsManager *graphicsMan = appData->graphicsMan;
 
+    if (TownMapWild_HandleInput(appData)) {
+        return FALSE;
+    }
+
     if (graphicsMan->zoomedInMapTransitionStage <= 1 && JOY_NEW(PAD_BUTTON_B)) {
         Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
         return TRUE;
@@ -261,6 +268,10 @@ BOOL TownMap_UpdateBottomScreen(TownMapAppData *appData)
 {
     TownMapGraphicsManager *graphicsMan = appData->graphicsMan;
 
+    if (graphicsMan->wildView != NULL) {
+        return FALSE;
+    }
+
     if (graphicsMan->zoomedInMapMvtDone & TRUE) {
         if (graphicsMan->unk_15_0 >= 2) {
             UpdateBottomScreenText(appData);
@@ -290,7 +301,7 @@ BOOL TownMap_UpdateDisplayedLocationInfo(TownMapAppData *appData)
     TownMapBlock *mapBlock = appData->hoveredMapBlock;
     enum MapHeaderID header = appData->hoveredMapHeader;
 
-    if (!appData->locationChanged) {
+    if (graphicsMan->wildView != NULL || !appData->locationChanged) {
         return FALSE;
     }
 

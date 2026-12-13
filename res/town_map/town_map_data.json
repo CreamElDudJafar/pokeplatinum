@@ -12,6 +12,540 @@
       }
     ]
   },
+  "wild_encounter_messages": [
+    {
+      "id": "TownMap_Text_WildStart",
+      "en_US": "A: Wild"
+    },
+    {
+      "id": "TownMap_Text_WildWalk",
+      "en_US": "Walk"
+    },
+    {
+      "id": "TownMap_Text_WildSurf",
+      "en_US": "Surf"
+    },
+    {
+      "id": "TownMap_Text_WildOldRod",
+      "en_US": "Old Rod"
+    },
+    {
+      "id": "TownMap_Text_WildGoodRod",
+      "en_US": "Good Rod"
+    },
+    {
+      "id": "TownMap_Text_WildSuperRod",
+      "en_US": "Super Rod"
+    },
+    {
+      "id": "TownMap_Text_WildMorning",
+      "en_US": "Morning"
+    },
+    {
+      "id": "TownMap_Text_WildDay",
+      "en_US": "Day"
+    },
+    {
+      "id": "TownMap_Text_WildNight",
+      "en_US": "Night"
+    },
+    {
+      "id": "TownMap_Text_WildAnyTime",
+      "en_US": "All times"
+    },
+    {
+      "id": "TownMap_Text_WildPokemon",
+      "en_US": "Pokémon"
+    },
+    {
+      "id": "TownMap_Text_WildLevel",
+      "en_US": "Lv."
+    },
+    {
+      "id": "TownMap_Text_WildRate",
+      "en_US": "Rate"
+    },
+    {
+      "id": "TownMap_Text_WildEmpty",
+      "en_US": "No wild Pokémon"
+    },
+    {
+      "id": "TownMap_Text_WildMethodHelp",
+      "en_US": "Left/Right: Method   SEL: Time"
+    },
+    {
+      "id": "TownMap_Text_WildAreaHelp",
+      "en_US": "L/R: Area   B: Back"
+    },
+    {
+      "id": "TownMap_Text_WildBaseOnly",
+      "en_US": "Regular encounters"
+    },
+    {
+      "id": "TownMap_Text_WildAreaGreatMarsh1",
+      "en_US": "Area 1"
+    },
+    {
+      "id": "TownMap_Text_WildAreaGreatMarsh2",
+      "en_US": "Area 2"
+    },
+    {
+      "id": "TownMap_Text_WildAreaGreatMarsh3",
+      "en_US": "Area 3"
+    },
+    {
+      "id": "TownMap_Text_WildAreaGreatMarsh4",
+      "en_US": "Area 4"
+    },
+    {
+      "id": "TownMap_Text_WildAreaGreatMarsh5",
+      "en_US": "Area 5"
+    },
+    {
+      "id": "TownMap_Text_WildAreaGreatMarsh6",
+      "en_US": "Area 6"
+    },
+    {
+      "id": "TownMap_Text_WildAreaIronIsland",
+      "en_US": "Outside"
+    },
+    {
+      "id": "TownMap_Text_WildAreaIronIsland1f",
+      "en_US": "1F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaIronIslandB1fLeftRoom",
+      "en_US": "B1F Left Room"
+    },
+    {
+      "id": "TownMap_Text_WildAreaIronIslandB1fRightRoom",
+      "en_US": "B1F Right Room"
+    },
+    {
+      "id": "TownMap_Text_WildAreaIronIslandB2fRightRoom",
+      "en_US": "B2F Right Room"
+    },
+    {
+      "id": "TownMap_Text_WildAreaIronIslandB2fLeftRoom",
+      "en_US": "B2F Left Room"
+    },
+    {
+      "id": "TownMap_Text_WildAreaIronIslandB3f",
+      "en_US": "B3F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaLakeVerityLowWater",
+      "en_US": "Low Water"
+    },
+    {
+      "id": "TownMap_Text_WildAreaLakeVerity",
+      "en_US": "Normal water"
+    },
+    {
+      "id": "TownMap_Text_WildAreaMtCoronet1fSouth",
+      "en_US": "1F South"
+    },
+    {
+      "id": "TownMap_Text_WildAreaMtCoronet2f",
+      "en_US": "2F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaMtCoronet3f",
+      "en_US": "3F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaMtCoronetOutsideNorth",
+      "en_US": "Outside North"
+    },
+    {
+      "id": "TownMap_Text_WildAreaMtCoronetOutsideSouth",
+      "en_US": "Outside South"
+    },
+    {
+      "id": "TownMap_Text_WildAreaMtCoronet4fRooms1And2",
+      "en_US": "4F Rooms 1 And 2"
+    },
+    {
+      "id": "TownMap_Text_WildAreaMtCoronet4fRoom3",
+      "en_US": "4F Room 3"
+    },
+    {
+      "id": "TownMap_Text_WildAreaMtCoronet5f",
+      "en_US": "5F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaMtCoronet6f",
+      "en_US": "6F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaMtCoronet1fTunnelRoom",
+      "en_US": "1F Tunnel Room"
+    },
+    {
+      "id": "TownMap_Text_WildAreaMtCoronet1fNorthRoom2",
+      "en_US": "1F North Room 2"
+    },
+    {
+      "id": "TownMap_Text_WildAreaMtCoronet1fNorthRoom1",
+      "en_US": "1F North Room 1"
+    },
+    {
+      "id": "TownMap_Text_WildAreaMtCoronetB1f",
+      "en_US": "B1F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaOldChateau",
+      "en_US": "Entrance"
+    },
+    {
+      "id": "TownMap_Text_WildAreaOldChateauDiningArea",
+      "en_US": "Dining Area"
+    },
+    {
+      "id": "TownMap_Text_WildAreaOldChateauSideRooms",
+      "en_US": "Side Rooms"
+    },
+    {
+      "id": "TownMap_Text_WildAreaOldChateauCorridor",
+      "en_US": "Corridor"
+    },
+    {
+      "id": "TownMap_Text_WildAreaOldChateauBackWestRoom",
+      "en_US": "Back West Room"
+    },
+    {
+      "id": "TownMap_Text_WildAreaOldChateauBackMiddleWestRoom",
+      "en_US": "Back Middle West Room"
+    },
+    {
+      "id": "TownMap_Text_WildAreaOldChateauBackMiddleRoom",
+      "en_US": "Back Middle Room"
+    },
+    {
+      "id": "TownMap_Text_WildAreaOldChateauBackMiddleEastRoom",
+      "en_US": "Back Middle East Room"
+    },
+    {
+      "id": "TownMap_Text_WildAreaOldChateauBackEastRoom",
+      "en_US": "Back East Room"
+    },
+    {
+      "id": "TownMap_Text_WildAreaOreburghGate1f",
+      "en_US": "1F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaOreburghGateB1f",
+      "en_US": "B1F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaOreburghMineB1f",
+      "en_US": "B1F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaOreburghMineB2f",
+      "en_US": "B2F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRoute204South",
+      "en_US": "South"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRoute204North",
+      "en_US": "North"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRoute205South",
+      "en_US": "South"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRoute205North",
+      "en_US": "North"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRoute209",
+      "en_US": "Route"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRoute209LostTower1f",
+      "en_US": "Lost Tower 1F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRoute209LostTower2f",
+      "en_US": "Lost Tower 2F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRoute209LostTower3f",
+      "en_US": "Lost Tower 3F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRoute209LostTower4f",
+      "en_US": "Lost Tower 4F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRoute209LostTower5f",
+      "en_US": "Lost Tower 5F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRoute210South",
+      "en_US": "South"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRoute210North",
+      "en_US": "North"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRoute211West",
+      "en_US": "West"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRoute211East",
+      "en_US": "East"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRoute212North",
+      "en_US": "North"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRoute212South",
+      "en_US": "South"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRuinManiacCaveShort",
+      "en_US": "Short Cave"
+    },
+    {
+      "id": "TownMap_Text_WildAreaRuinManiacCaveLong",
+      "en_US": "Long Cave"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSnowpointTemple1f",
+      "en_US": "1F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSnowpointTempleB1f",
+      "en_US": "B1F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSnowpointTempleB2f",
+      "en_US": "B2F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSnowpointTempleB3f",
+      "en_US": "B3F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSnowpointTempleB4f",
+      "en_US": "B4F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSnowpointTempleB5f",
+      "en_US": "B5F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsManiacTunnelRoom",
+      "en_US": "Maniac Tunnel Room"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsRoom2NortheastDeadEnd",
+      "en_US": "Room 2 NE Dead end"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsRoom1NorthwestDeadEnd",
+      "en_US": "Room 1 NW Dead end"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsRoom2",
+      "en_US": "Room 2"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsRoom1SoutheastDeadEnd",
+      "en_US": "Room 1 SE Dead end"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsRoom3",
+      "en_US": "Room 3"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsRoom2SoutheastDeadEnd",
+      "en_US": "Room 2 SE Dead end"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsRoom6SoutheastDeadEnd",
+      "en_US": "Room 6 SE Dead end"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsRoom5SouthwestDeadEnd",
+      "en_US": "Room 5 SW Dead end"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsRoom3NorthwestDeadEnd",
+      "en_US": "Room 3 NW Dead end"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsRoom3SouthwestDeadEnd",
+      "en_US": "Room 3 SW Dead end"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsRoom4",
+      "en_US": "Room 4"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsRoom6",
+      "en_US": "Room 6"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsRoom5",
+      "en_US": "Room 5"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsRoom7",
+      "en_US": "Room 7"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsRoom4SoutheastDeadEnd",
+      "en_US": "Room 4 SE Dead end"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsRoom6NorthwestDeadEnd",
+      "en_US": "Room 6 NW Dead end"
+    },
+    {
+      "id": "TownMap_Text_WildAreaSolaceonRuinsRoom5SoutheastDeadend",
+      "en_US": "Room 5 SE Dead end"
+    },
+    {
+      "id": "TownMap_Text_WildAreaStarkMountainOutside",
+      "en_US": "Outside"
+    },
+    {
+      "id": "TownMap_Text_WildAreaStarkMountainRoom1",
+      "en_US": "Room 1"
+    },
+    {
+      "id": "TownMap_Text_WildAreaStarkMountainRoom2",
+      "en_US": "Room 2"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCaveEntrance",
+      "en_US": "Entrance"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillarRoom",
+      "en_US": "Pillar Room"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCaveGiratinaRoom",
+      "en_US": "Giratina Room"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar1Room1",
+      "en_US": "Pillar 1 Room 1"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar1Room2",
+      "en_US": "Pillar 1 Room 2"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar1Room3",
+      "en_US": "Pillar 1 Room 3"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar1Room4",
+      "en_US": "Pillar 1 Room 4"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar1Room5",
+      "en_US": "Pillar 1 Room 5"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar1Room6",
+      "en_US": "Pillar 1 Room 6"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar2Room1",
+      "en_US": "Pillar 2 Room 1"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar2Room2",
+      "en_US": "Pillar 2 Room 2"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar2Room3",
+      "en_US": "Pillar 2 Room 3"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar2Room4",
+      "en_US": "Pillar 2 Room 4"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar2Room5",
+      "en_US": "Pillar 2 Room 5"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar2Room6",
+      "en_US": "Pillar 2 Room 6"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar3Room1",
+      "en_US": "Pillar 3 Room 1"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar3Room2",
+      "en_US": "Pillar 3 Room 2"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar3Room3",
+      "en_US": "Pillar 3 Room 3"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar3Room4",
+      "en_US": "Pillar 3 Room 4"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar3Room5",
+      "en_US": "Pillar 3 Room 5"
+    },
+    {
+      "id": "TownMap_Text_WildAreaTurnbackCavePillar3Room6",
+      "en_US": "Pillar 3 Room 6"
+    },
+    {
+      "id": "TownMap_Text_WildAreaVictoryRoad1f",
+      "en_US": "1F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaVictoryRoad2f",
+      "en_US": "2F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaVictoryRoadB1f",
+      "en_US": "B1F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaVictoryRoad1fRoom2",
+      "en_US": "1F Room 2"
+    },
+    {
+      "id": "TownMap_Text_WildAreaVictoryRoad1fRoom1",
+      "en_US": "1F Room 1"
+    },
+    {
+      "id": "TownMap_Text_WildAreaVictoryRoad1fRoom3",
+      "en_US": "1F Room 3"
+    },
+    {
+      "id": "TownMap_Text_WildAreaWaywardCave1f",
+      "en_US": "1F"
+    },
+    {
+      "id": "TownMap_Text_WildAreaWaywardCaveB1f",
+      "en_US": "B1F"
+    },
+    {
+      "id": "TownMap_Text_WildMethodOnlyHelp",
+      "en_US": "Left/Right: Method"
+    }
+  ],
   "areas": {
     "route_201": {
       "condition": null,
