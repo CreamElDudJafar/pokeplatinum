@@ -581,8 +581,10 @@ static void ov21_021D8C00(PokedexGraphicData **param0)
 {
     PokemonSprite *v0 = PokemonGraphics_GetPokemonChar(*param0);
 
-    PokemonSprite_SetAttribute(v0, MON_SPRITE_HIDE, 1);
-    PokemonSprite_ClearFade(v0);
+    if (v0 != NULL) {
+        PokemonSprite_SetAttribute(v0, MON_SPRITE_HIDE, 1);
+        PokemonSprite_ClearFade(v0);
+    }
 }
 
 static void GetSearchGraphics(PokedexSearchDisplay *searchDisplay, PokedexGraphicData **param1, enum HeapID heapID)

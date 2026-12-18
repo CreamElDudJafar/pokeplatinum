@@ -296,7 +296,20 @@ BOOL PokedexSort_Sort(PokedexSortData *param0, enum SortOrder sortOrder, enum Fi
     memset(resultingPokedex, 0, sizeof(u16) * numResulting);
     numResulting = 0;
 
+    if ((sortOrder != SO_NUMERICAL) || (filterName != FN_NONE) || (filterType1 != FT_NONE) || (filterType2 != FT_NONE) || (filterForm != FF_NONE)) {
+        isFiltered = TRUE;
+    }
+
     do {
+        if (caughtStatusLength == 0 && isFiltered == FALSE) {
+            UpdateCaughtStatus(&param0->sortedPokedex, param0->pokedex, encounteredPokedex, 0);
+            PopulateDisplayPokedex_Blanks(&param0->sortedPokedex, fullDex, fullDexLength);
+            param0->sortedPokedex.currentStatusIndex = 0;
+            param0->sortedPokedex.currentDisplayIndex = 0;
+            dexExists = TRUE;
+            break;
+        }
+
         FilterByName(filterName, resultingPokedex, &numResulting, encounteredPokedex, caughtStatusLength, heapID, param0->pokedex);
 
         if (numResulting == 0) {
@@ -350,10 +363,6 @@ BOOL PokedexSort_Sort(PokedexSortData *param0, enum SortOrder sortOrder, enum Fi
         numResulting = 0;
 
         UpdateCaughtStatus(&param0->sortedPokedex, param0->pokedex, encounteredPokedex, caughtStatusLength);
-
-        if ((sortOrder != SO_NUMERICAL) || (filterName != FN_NONE) || (filterType1 != FT_NONE) || (filterType2 != FT_NONE) || (filterForm != FF_NONE)) {
-            isFiltered = TRUE;
-        }
 
         if (isFiltered == FALSE) {
             PopulateDisplayPokedex_Blanks(&param0->sortedPokedex, fullDex, fullDexLength);
@@ -682,6 +691,13 @@ static void PopulateDisplayPokedex_Blanks(SortedPokedex *sortedPokedex, const u1
 {
     int encounteredIndex = 0;
     sortedPokedex->numDisplayed = 0;
+
+    if (sortedPokedex->caughtStatusLength == 0) {
+        for (int dexIndex = 0; dexIndex < pokedexLength; dexIndex++) {
+            sortedPokedex->displayPokedex[sortedPokedex->numDisplayed++] = BLANKSPACE;
+        }
+        return;
+    }
 
     for (int dexIndex = 0; dexIndex < pokedexLength; dexIndex++) {
         if (encounteredIndex < sortedPokedex->caughtStatusLength) {

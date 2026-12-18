@@ -986,7 +986,12 @@ static void ov21_021D853C(UnkStruct_ov21_021D77D4 *param0, int param1)
         return;
     }
 
-    PokedexSort_SetCurrentStatusIndex(param0->unk_1C->unk_04, param1);
+    if (PokedexSort_CaughtStatusLength(param0->unk_1C->unk_04) == 0) {
+        int displayIndex = (param1 == 0) ? 0 : PokedexSort_NumDisplayed(param0->unk_1C->unk_04) - 1;
+        PokedexSort_SetCurrentValues(param0->unk_1C->unk_04, displayIndex);
+    } else {
+        PokedexSort_SetCurrentStatusIndex(param0->unk_1C->unk_04, param1);
+    }
 
     (*param0->unk_20) |= (0x1 << 0);
 

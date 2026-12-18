@@ -558,7 +558,7 @@ static BOOL ov21_021D601C(UnkStruct_ov21_021D5B68 *param0, UnkStruct_ov21_021D74
     if (param0->unk_2C) {
         int v0 = PokedexSort_CurrentDisplayIndex(param0->unk_04);
 
-        if (PokedexSort_DisplayIndexToStatusIndex(param0->unk_04, v0) != (NATIONAL_DEX_COUNT + 1)) {
+        if (PokedexSort_IsValidStatusIndex(param0->unk_04, PokedexSort_DisplayIndexToStatusIndex(param0->unk_04, v0))) {
             ov21_021D7464(param1, param0);
             Sound_PlayEffect(SEQ_SE_DP_DECIDE_sseq);
             return 1;
@@ -621,6 +621,10 @@ static void ov21_021D6114(UnkStruct_ov21_021D71A8 *param0, PokedexGraphicData *p
     ov21_021D6538(param0, heapID);
     ov21_021D65DC(param0, param1, heapID);
     ov21_021D6744(param0, param1, heapID);
+
+    if (PokedexSort_CaughtStatusLength(param2->unk_04) == 0) {
+        Sprite_SetDrawFlag(param0->unk_7C, TRUE);
+    }
 
     param0->unk_4C = ov21_021D70C0(param1, heapID);
 
@@ -1335,7 +1339,9 @@ static void ov21_021D6F20(UnkStruct_ov21_021D71A8 *param0, PokedexGraphicData *p
     v1 = v0 >> FX32_SHIFT;
     v2 = PokemonGraphics_GetPokemonChar(param1);
 
-    PokemonSprite_SetAttribute(v2, MON_SPRITE_ALPHA, v1);
+    if (v2 != NULL) {
+        PokemonSprite_SetAttribute(v2, MON_SPRITE_ALPHA, v1);
+    }
 }
 
 static void ov21_021D6F64(PokedexGraphicData *param0, const UnkStruct_ov21_021D5B68 *param1)
