@@ -99,11 +99,7 @@ void PokedexSort_DefaultPokedexSort(PokedexSortData *param0, PokedexDefaultSortP
     param0->pokedex = param1->pokedex;
     param0->timeOfDay = param1->timeOfDay;
 
-    if (Pokedex_IsNationalDexObtained(param0->pokedex)) {
-        param0->isNationalDexUnlocked = TRUE;
-    } else {
-        param0->isNationalDexUnlocked = FALSE;
-    }
+    param0->isNationalDexUnlocked = TRUE;
 
     if (param1->bootMode == POKEDEX_BOOT_DEFAULT) {
         if (param0->isNationalDexUnlocked) {
