@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "applications/pokedex/crysub.h"
+#include "applications/pokedex/infomain.h"
 #include "applications/pokedex/ov21_021E29DC.h"
 #include "applications/pokedex/pokedex_app.h"
 #include "applications/pokedex/pokedex_data_manager.h"
@@ -24,6 +25,7 @@
 #include "sprite_resource.h"
 #include "sprite_transfer.h"
 #include "sprite_util.h"
+#include "system.h"
 
 #include "res/graphics/pokedex/zukan.naix"
 
@@ -32,6 +34,7 @@ typedef struct {
     PokedexSortData *unk_04;
     PokedexScreenManager *unk_08;
     PokedexScreenManager *unk_0C;
+    InfoMainState *infoMain;
 } UnkStruct_ov21_021E40F4;
 
 typedef struct {
@@ -72,6 +75,7 @@ typedef struct {
     int unk_324;
     int unk_328;
     int unk_32C;
+    BOOL shinyPreview;
 } UnkStruct_ov21_021E4360;
 
 static UnkStruct_ov21_021E40F4 *ov21_021E4080(enum HeapID heapID, PokedexApp *param1);
@@ -172,6 +176,7 @@ static UnkStruct_ov21_021E40F4 *ov21_021E4080(enum HeapID heapID, PokedexApp *pa
     v0->unk_04 = PokedexMain_GetSortData(param1);
     v0->unk_08 = ov21_021D1410(param1, 5);
     v0->unk_0C = ov21_021D1430(param1, 5);
+    v0->infoMain = ov21_021D1410(param1, 2)->pageData;
 
     return v0;
 }
@@ -242,6 +247,11 @@ static int ov21_021E4168(PokedexDataManager *dataMan, void *data)
         return 0;
     }
 
+    if (gSystem.pressedKeysRaw & PAD_BUTTON_START) {
+        v0->infoMain->shinyPreview = !v0->infoMain->shinyPreview;
+        Sound_PlayEffect(SEQ_SE_DP_DENSI06_sseq);
+    }
+
     ov21_021E4898(v1, v0);
     ov21_021E4C68(v1, v0);
 
@@ -274,6 +284,11 @@ static int ov21_021E41A8(void *graphics, PokedexGraphicsManager *graphicsMan, co
         break;
     case 1:
         ov21_021E4590(v3, v2, v0, v1, graphicsMan->heapID);
+
+        v3->shinyPreview = v0->infoMain->shinyPreview;
+        if (v3->shinyPreview) {
+            PokedexGraphics_SetPreviewPalette(v2->unk_00, PokedexSort_CurrentSpecies(v0->unk_04), TRUE, SPRITEINDEX_CURRENT_FRONT);
+        }
 
         if (v2->unk_0C == 0) {
             ov21_021E43C8(v3, v2, v0, 1);
@@ -310,6 +325,11 @@ static int ov21_021E4268(void *graphics, PokedexGraphicsManager *graphicsMan, co
     const UnkStruct_ov21_021E4898 *v1 = dataMan->pageData;
     UnkStruct_ov21_021E4108 *v2 = graphics;
     UnkStruct_ov21_021E4360 *v3 = graphicsMan->pageGraphics;
+
+    if (v3->shinyPreview != v0->infoMain->shinyPreview) {
+        v3->shinyPreview = v0->infoMain->shinyPreview;
+        PokedexGraphics_SetPreviewPalette(v2->unk_00, PokedexSort_CurrentSpecies(v0->unk_04), v3->shinyPreview, SPRITEINDEX_CURRENT_FRONT);
+    }
 
     ov21_021E4A28(v3, v2, v1);
     ov21_021E4B10(v3, v1);

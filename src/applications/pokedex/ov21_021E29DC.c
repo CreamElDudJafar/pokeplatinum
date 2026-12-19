@@ -3,6 +3,8 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "constants/graphics.h"
+
 #include "applications/pokedex/infomain.h"
 #include "applications/pokedex/infomain_foreign.h"
 #include "applications/pokedex/ov21_021D4340.h"
@@ -23,7 +25,9 @@
 
 #include "bg_window.h"
 #include "brightness_controller.h"
+#include "font.h"
 #include "heap.h"
+#include "message.h"
 #include "narc.h"
 #include "pltt_transfer.h"
 #include "sound_playback.h"
@@ -32,6 +36,7 @@
 #include "sprite_transfer.h"
 #include "sprite_util.h"
 #include "system.h"
+#include "text.h"
 #include "touch_screen.h"
 #include "touch_screen_actions.h"
 #include "unk_02012744.h"
@@ -60,6 +65,11 @@ enum PokedexPageButton {
 #define PAGE_LABEL_STATS  5
 #define PAGE_LABEL_COUNT  1
 
+#define SHINY_LABEL_X      19
+#define SHINY_LABEL_WIDTH  11
+#define SHINY_LABEL_HEIGHT 2
+#define SHINY_LABEL_TILES  (SHINY_LABEL_WIDTH * SHINY_LABEL_HEIGHT)
+
 typedef struct {
     int *unk_00;
     PokedexSortData *unk_04;
@@ -80,6 +90,11 @@ typedef struct {
     int unk_00;
     PokedexTextData *unk_04[PAGE_LABEL_COUNT];
     SpriteResource *unk_18[4];
+    Window shinyLabel;
+    u16 shinyLabelBaseTile;
+    u16 shinyLabelTilemap[SHINY_LABEL_TILES];
+    u8 shinyLabelBackground[SHINY_LABEL_TILES * TILE_SIZE_4BPP];
+    BOOL shinyPreview;
 } UnkStruct_ov21_021E326C;
 
 typedef struct {
@@ -135,7 +150,7 @@ static void ov21_021E2E10(UnkStruct_ov21_021E2BA8 *param0);
 static void ov21_021E2E00(UnkStruct_ov21_021E2BA8 *param0);
 static void ov21_021E3080(PokedexGraphicData **param0, UnkStruct_ov21_021E326C *param1, const UnkStruct_ov21_021E2BA8 *param2, enum HeapID heapID);
 static void ov21_021E30BC(PokedexGraphicData **param0, UnkStruct_ov21_021E326C *param1);
-static void ov21_021E30E4(PokedexGraphicData **param0, const UnkStruct_ov21_021E2BA8 *param1, enum HeapID heapID);
+static u32 ov21_021E30E4(PokedexGraphicData **param0, const UnkStruct_ov21_021E2BA8 *param1, enum HeapID heapID);
 static void ov21_021E3178(PokedexGraphicData **param0, UnkStruct_ov21_021E326C *param1, enum HeapID heapID);
 static void ov21_021E3224(PokedexGraphicData **param0, UnkStruct_ov21_021E326C *param1);
 static void ov21_021E3268(PokedexGraphicData **param0, UnkStruct_ov21_021E326C *param1, enum HeapID heapIDUnused);
@@ -144,6 +159,9 @@ static void ov21_021E331C(UnkStruct_ov21_021E326C *param0, int param1);
 static void ov21_021E3270(PokedexGraphicData **param0, UnkStruct_ov21_021E326C *param1, enum HeapID heapID);
 static void ov21_021E3304(UnkStruct_ov21_021E326C *param0);
 static void SetPageLabel(PokedexGraphicData **graphics, UnkStruct_ov21_021E326C *panel, int tab, enum HeapID heapID);
+static BOOL InitShinyLabel(PokedexGraphicData *graphics, UnkStruct_ov21_021E326C *panel);
+static void UpdateShinyLabel(PokedexGraphicData *graphics, UnkStruct_ov21_021E326C *panel, int tab, BOOL shiny, enum HeapID heapID);
+static void FreeShinyLabel(UnkStruct_ov21_021E326C *panel);
 static void ov21_021E3BE0(UnkStruct_ov21_021E326C *param0);
 static void ov21_021E3BFC(UnkStruct_ov21_021E326C *param0);
 static UnkStruct_ov21_021E342C *ov21_021E33C4(enum HeapID heapID, PokedexApp *param1);
@@ -343,6 +361,7 @@ static int ov21_021E2C24(PokedexDataManager *dataMan, void *data)
     UnkStruct_ov21_021E2BA8 *v0 = data;
 
     v0->unk_10->playCry = 1;
+    v0->unk_10->shinyPreview = FALSE;
 
     return 1;
 }
@@ -373,6 +392,7 @@ static int ov21_021E2C5C(PokedexDataManager *dataMan, void *data)
 
     v0->unk_08 = 0;
     v0->unk_10->expandedPage = FALSE;
+    v0->unk_10->shinyPreview = FALSE;
     return 1;
 }
 
@@ -423,6 +443,8 @@ static int ov21_021E2D10(void *graphics, PokedexGraphicsManager *graphicsMan, co
         ov21_021E331C(v3, tab);
         SetPageLabel(graphics, v3, tab, graphicsMan->heapID);
     }
+
+    UpdateShinyLabel(*(PokedexGraphicData **)graphics, v3, tab, v0->unk_10->shinyPreview, graphicsMan->heapID);
 
     return 0;
 }
@@ -635,7 +657,7 @@ static BOOL ov21_021E2EC4(UnkStruct_ov21_021E2BA8 *param0, int param1, int param
 
 static void ov21_021E3080(PokedexGraphicData **param0, UnkStruct_ov21_021E326C *param1, const UnkStruct_ov21_021E2BA8 *param2, enum HeapID heapID)
 {
-    ov21_021E30E4(param0, param2, heapID);
+    param1->shinyLabelBaseTile = ov21_021E30E4(param0, param2, heapID) / TILE_SIZE_4BPP;
     ov21_021E3178(param0, param1, heapID);
     ov21_021E3268(param0, param1, heapID);
     ov21_021E3270(param0, param1, heapID);
@@ -643,6 +665,7 @@ static void ov21_021E3080(PokedexGraphicData **param0, UnkStruct_ov21_021E326C *
 
 static void ov21_021E30BC(PokedexGraphicData **param0, UnkStruct_ov21_021E326C *param1)
 {
+    FreeShinyLabel(param1);
     ov21_021E326C(param1);
     ov21_021E3224(param0, param1);
     ov21_021E3304(param1);
@@ -650,10 +673,11 @@ static void ov21_021E30BC(PokedexGraphicData **param0, UnkStruct_ov21_021E326C *
     Bg_ClearTilemap((*param0)->bgConfig, 2);
 }
 
-static void ov21_021E30E4(PokedexGraphicData **param0, const UnkStruct_ov21_021E2BA8 *param1, enum HeapID heapID)
+static u32 ov21_021E30E4(PokedexGraphicData **param0, const UnkStruct_ov21_021E2BA8 *param1, enum HeapID heapID)
 {
     void *v0;
     NNSG2dScreenData *v1;
+    u32 charSize;
 
     PokedexGraphics_LoadGraphicNarcPaletteData(*param0, banner_sinnoh_NCLR, 0, 0, 0, heapID);
 
@@ -661,13 +685,15 @@ static void ov21_021E30E4(PokedexGraphicData **param0, const UnkStruct_ov21_021E
         PokedexGraphics_LoadGraphicNarcPaletteData(*param0, banner_national_NCLR, 0, 0, 32, heapID);
     }
 
-    PokedexGraphics_LoadGraphicNarcCharacterData(*param0, entry_main_NCGR_lz, (*param0)->bgConfig, 2, 0, 0, TRUE, heapID);
+    charSize = PokedexGraphics_LoadGraphicNarcCharacterData(*param0, entry_main_NCGR_lz, (*param0)->bgConfig, 2, 0, 0, TRUE, heapID);
 
     v0 = PokedexGraphics_GetGraphicNarcTilemapData(*param0, banner_sinnoh_NSCR_lz, TRUE, &v1, heapID);
 
     Bg_LoadToTilemapRect((*param0)->bgConfig, 2, v1->rawData, 0, 0, v1->screenWidth / 8, v1->screenHeight / 8);
     Heap_Free(v0);
     Bg_ScheduleTilemapTransfer((*param0)->bgConfig, 2);
+
+    return charSize;
 }
 
 static void ov21_021E3178(PokedexGraphicData **param0, UnkStruct_ov21_021E326C *param1, enum HeapID heapID)
@@ -1688,6 +1714,89 @@ static void SetPageLabel(PokedexGraphicData **graphics, UnkStruct_ov21_021E326C 
     panel->unk_00 = tab;
     ov21_021E3270(graphics, panel, heapID);
     sub_02012AF0(panel->unk_04[0]->fontOAM, GX_OAM_MODE_NORMAL);
+}
+
+static BOOL InitShinyLabel(PokedexGraphicData *graphics, UnkStruct_ov21_021E326C *panel)
+{
+    const u16 *tilemap = Bg_GetTilemapBuffer(graphics->bgConfig, BG_LAYER_MAIN_2);
+    const u8 *tiles = Bg_GetCharPtr(BG_LAYER_MAIN_2);
+
+    if (tilemap == NULL || tiles == NULL || panel->shinyLabelBaseTile == 0 || panel->shinyLabelBaseTile + SHINY_LABEL_TILES > 1024) {
+        return FALSE;
+    }
+
+    for (int row = 0; row < SHINY_LABEL_HEIGHT; row++) {
+        for (int col = 0; col < SHINY_LABEL_WIDTH; col++) {
+            int index = row * SHINY_LABEL_WIDTH + col;
+            u16 tile = tilemap[row * 32 + SHINY_LABEL_X + col];
+
+            if ((tile & 0xFC00) != 0 || tile >= panel->shinyLabelBaseTile) {
+                return FALSE;
+            }
+
+            panel->shinyLabelTilemap[index] = tile;
+            memcpy(&panel->shinyLabelBackground[index * TILE_SIZE_4BPP], &tiles[tile * TILE_SIZE_4BPP], TILE_SIZE_4BPP);
+        }
+    }
+
+    Window_Init(&panel->shinyLabel);
+    Window_Add(graphics->bgConfig, &panel->shinyLabel, BG_LAYER_MAIN_2, SHINY_LABEL_X, 0, SHINY_LABEL_WIDTH, SHINY_LABEL_HEIGHT, 0, panel->shinyLabelBaseTile);
+
+    return Window_IsInUse(&panel->shinyLabel);
+}
+
+static void FreeShinyLabel(UnkStruct_ov21_021E326C *panel)
+{
+    Window *window = &panel->shinyLabel;
+
+    if (Window_IsInUse(window)) {
+        BgConfig *bgConfig = Window_GetBgConfig(window);
+        Bg_LoadToTilemapRect(bgConfig, BG_LAYER_MAIN_2, panel->shinyLabelTilemap, SHINY_LABEL_X, 0, SHINY_LABEL_WIDTH, SHINY_LABEL_HEIGHT);
+        Bg_ScheduleTilemapTransfer(bgConfig, BG_LAYER_MAIN_2);
+        Window_Remove(window);
+    }
+}
+
+static void UpdateShinyLabel(PokedexGraphicData *graphics, UnkStruct_ov21_021E326C *panel, int tab, BOOL shiny, enum HeapID heapID)
+{
+    static const u16 starRows[] = { 0x010, 0x038, 0x038, 0x1FF, 0x0FE, 0x07C, 0x07C, 0x0EE, 0x082 };
+    Window *window = &panel->shinyLabel;
+
+    if (tab != PAGE_BUTTON_AREA && tab != PAGE_BUTTON_CRY) {
+        FreeShinyLabel(panel);
+        return;
+    }
+
+    if (Window_IsInUse(window)) {
+        if (panel->shinyPreview == shiny) {
+            return;
+        }
+    } else if (!InitShinyLabel(graphics, panel)) {
+        return;
+    }
+
+    memcpy(window->pixels, panel->shinyLabelBackground, sizeof(panel->shinyLabelBackground));
+
+    MessageLoader *loader = MessageLoader_Init(MSG_LOADER_LOAD_ON_DEMAND, NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_POKEDEX, heapID);
+    String *string = MessageLoader_GetNewString(loader, pl_msg_pokedex_shiny);
+    int x = 84 - Font_CalcStringWidth(FONT_SYSTEM, string, 0);
+
+    Text_AddPrinterWithParamsAndColor(window, FONT_SYSTEM, string, x, 1, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(13, 2, 0), NULL);
+
+    if (shiny) {
+        for (int row = 0; row < NELEMS(starRows); row++) {
+            for (int col = 0; col < 9; col++) {
+                if (starRows[row] & (1 << (8 - col))) {
+                    Window_FillRectWithColor(window, 13, x - 14 + col, 3 + row, 1, 1);
+                }
+            }
+        }
+    }
+
+    String_Free(string);
+    MessageLoader_Free(loader);
+    Window_ScheduleCopyToVRAM(window);
+    panel->shinyPreview = shiny;
 }
 
 static void ov21_021E3FE4(UnkStruct_ov21_021E3900 *param0, const UnkStruct_ov21_021E342C *param1)

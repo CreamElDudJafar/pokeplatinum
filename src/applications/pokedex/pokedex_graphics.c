@@ -202,7 +202,7 @@ void PokedexGraphics_DrawShinyLabel(PokedexGraphicData *graphics, BOOL shiny, en
     String *string = MessageLoader_GetNewString(loader, pl_msg_pokedex_shiny);
     int x = 236 - Font_CalcStringWidth(FONT_SYSTEM, string, 0);
 
-    Window_FillRectWithColor(window, 0, 160, 0, 80, 16);
+    Window_FillRectWithColor(window, 0, 152, 0, 88, 16);
     Text_AddPrinterWithParamsAndColor(window, FONT_SYSTEM, string, x, 1, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(13, 2, 0), NULL);
 
     if (shiny) {

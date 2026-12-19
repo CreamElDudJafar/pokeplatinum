@@ -3,6 +3,7 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "applications/pokedex/infomain.h"
 #include "applications/pokedex/ov21_021E29DC.h"
 #include "applications/pokedex/pokedex_app.h"
 #include "applications/pokedex/pokedex_data_manager.h"
@@ -23,10 +24,12 @@
 #include "pltt_transfer.h"
 #include "pokemon_sprite.h"
 #include "rtc.h"
+#include "sound_playback.h"
 #include "sprite.h"
 #include "sprite_resource.h"
 #include "sprite_transfer.h"
 #include "sprite_util.h"
+#include "system.h"
 #include "unk_02012744.h"
 
 #include "res/graphics/pokedex/zukan.naix"
@@ -83,6 +86,7 @@ typedef struct {
     PokedexSortData *unk_00;
     enum EncounterTime encounterTime;
     PokedexScreenManager *unk_08;
+    InfoMainState *infoMain;
 } UnkStruct_ov21_021DCACC;
 
 typedef struct {
@@ -129,6 +133,7 @@ typedef struct PokedexMapDisplay {
     u32 numVisibleFields;
     u32 dungeonsZero; // as far as I can tell these will always be zero
     u32 fieldsZero;
+    BOOL shinyPreview;
 } PokedexMapDisplay;
 
 static UnkStruct_ov21_021DCACC *ov21_021DCA5C(enum HeapID heapID, PokedexApp *param1);
@@ -240,6 +245,7 @@ static UnkStruct_ov21_021DCACC *ov21_021DCA5C(enum HeapID heapID, PokedexApp *pa
 
     v0->unk_00 = PokedexMain_GetSortData(param1);
     v0->unk_08 = ov21_021D1410(param1, 5);
+    v0->infoMain = ov21_021D1410(param1, 2)->pageData;
 
     return v0;
 }
@@ -321,6 +327,11 @@ static int ov21_021DCB6C(PokedexDataManager *dataMan, void *data)
         return 0;
     }
 
+    if (gSystem.pressedKeysRaw & PAD_BUTTON_START) {
+        v0->infoMain->shinyPreview = !v0->infoMain->shinyPreview;
+        Sound_PlayEffect(SEQ_SE_DP_DENSI06_sseq);
+    }
+
     if (encounterCollection->encounterTime != v0->encounterTime) {
         ov21_021DDB68(encounterCollection);
         PokedexSort_PopulateDexStatus(encounterCollection, v0, dataMan->heapID);
@@ -372,6 +383,12 @@ static int ov21_021DCBD8(void *graphics, PokedexGraphicsManager *graphicsMan, co
         break;
     case 1:
         ov21_021DCDD0(mapDisplay, v2, v0, encounterCollection, graphicsMan->heapID);
+
+        mapDisplay->shinyPreview = v0->infoMain->shinyPreview;
+        if (mapDisplay->shinyPreview) {
+            PokedexGraphics_SetPreviewPalette(v2->unk_00, PokedexSort_CurrentSpecies(v0->unk_00), TRUE, SPRITEINDEX_CURRENT_FRONT);
+        }
+
         ov21_021DD710(graphicsMan->pageGraphics, v0, encounterCollection, graphicsMan->heapID);
         ov21_021DD9E8(graphicsMan->pageGraphics, encounterCollection);
         ov21_021DDB8C(mapDisplay);
@@ -410,6 +427,11 @@ static int ov21_021DCCD8(void *graphics, PokedexGraphicsManager *graphicsMan, co
     const EncounterCollection *encounterCollection = dataMan->pageData;
     UnkStruct_ov21_021DCAE0 *v2 = graphics;
     PokedexMapDisplay *mapDisplay = graphicsMan->pageGraphics;
+
+    if (mapDisplay->shinyPreview != v0->infoMain->shinyPreview) {
+        mapDisplay->shinyPreview = v0->infoMain->shinyPreview;
+        PokedexGraphics_SetPreviewPalette(v2->unk_00, PokedexSort_CurrentSpecies(v0->unk_00), mapDisplay->shinyPreview, SPRITEINDEX_CURRENT_FRONT);
+    }
 
     ov21_021DDC14(mapDisplay);
     ov21_021DDA80(mapDisplay, v2, v0, encounterCollection, graphicsMan->heapID);

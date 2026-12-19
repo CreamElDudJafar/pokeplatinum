@@ -243,7 +243,7 @@ static int UpdateData(PokedexDataManager *dataMan, void *data)
         return FALSE;
     }
 
-    if (!displayState->expandedPage && (gSystem.pressedKeys & PAD_BUTTON_SELECT)) {
+    if (!displayState->expandedPage && (gSystem.pressedKeysRaw & PAD_BUTTON_START)) {
         displayState->shinyPreview = !displayState->shinyPreview;
         Sound_PlayEffect(SEQ_SE_DP_DENSI06_sseq);
     }

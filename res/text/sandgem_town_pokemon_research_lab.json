@@ -151,6 +151,9 @@
         "high-tech device.\r",
         "It will automatically record data on\n",
         "every kind of Pokémon you encounter.\r",
+        "I’ve included the National Pokédex\n",
+        "as well. After all, your adventure\f",
+        "need not end at Sinnoh’s borders!\r",
         "{STRVAR_1 3, 0, 0}, I ask that you go\n",
         "everywhere and meet every kind of\f",
         "Pokémon in this region!\r"

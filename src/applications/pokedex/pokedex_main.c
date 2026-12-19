@@ -303,7 +303,12 @@ BOOL ov21_021D10B8(PokedexApp *pokedexApp)
 {
     GF_ASSERT(pokedexApp);
 
-    ov21_021D3960(&pokedexApp->sortData);
+    if (gSystem.touchHeld
+        || gSystem.pressedKeysRaw != PAD_BUTTON_START
+        || PokedexUpdater_IsPageExited(pokedexApp->unk_1D6C)
+        || pokedexApp->unk_1D6C->pageData != pokedexApp->unk_1A94[5].pageData) {
+        ov21_021D3960(&pokedexApp->sortData);
+    }
 
     if ((ov21_021D42D4(pokedexApp->unk_1A78) == 0) && (ov21_021D42D4(pokedexApp->unk_1A70) == 0) && (ov21_021D42D4(pokedexApp->unk_1A7C) == 0) && (ov21_021D42D4(pokedexApp->unk_1A74) == 0)) {
         PokedexUpdater_SetDataUnchanged(pokedexApp->unk_1D6C, 0);

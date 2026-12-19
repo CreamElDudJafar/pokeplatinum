@@ -349,7 +349,7 @@ static BOOL FormMainGraphicsUpdate(void *graphics, PokedexGraphicsManager *graph
 
     switch (graphicsMan->state) {
     case 0:
-        if (!dataMan->exit && (gSystem.pressedKeys & PAD_BUTTON_SELECT) && formMainData->formIndex == formDisplayBox->formIndex) {
+        if (!dataMan->exit && (gSystem.pressedKeysRaw & PAD_BUTTON_START) && formMainData->formIndex == formDisplayBox->formIndex) {
             int species = PokedexSort_CurrentSpecies(formMainData->sortData);
             int i;
 
