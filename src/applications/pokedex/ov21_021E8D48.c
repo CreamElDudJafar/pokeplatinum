@@ -803,7 +803,7 @@ static void ov21_021E9AC8(UnkStruct_ov21_021E9A9C *param0)
     int v0;
 
     for (v0 = 0; v0 < 2; v0++) {
-        Heap_Free(param0->paletteBuffers[0]);
+        Heap_Free(param0->paletteBuffers[v0]);
     }
 
     memset(param0, 0, sizeof(UnkStruct_ov21_021E9A9C));

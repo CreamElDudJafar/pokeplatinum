@@ -437,6 +437,10 @@ BOOL PokedexSort_SetCurrentStatusIndex(PokedexSortData *param0, int statusIndex)
 
 BOOL PokedexSort_TakeStep_Loop(PokedexSortData *param0, int step)
 {
+    if (param0->sortedPokedex.caughtStatusLength == 0) {
+        return FALSE;
+    }
+
     if (PokedexSort_IsValidStatusIndex(param0, param0->sortedPokedex.currentStatusIndex + step)) {
         param0->sortedPokedex.currentStatusIndex += step;
         return TRUE;
@@ -492,11 +496,19 @@ BOOL PokedexSort_SetCurrentStatusIndexWithSpecies(PokedexSortData *param0, int s
 
 enum Species PokedexSort_CurrentSpecies(const PokedexSortData *param0)
 {
+    if (!PokedexSort_IsValidStatusIndex(param0, param0->sortedPokedex.currentStatusIndex)) {
+        return SPECIES_NONE;
+    }
+
     return param0->sortedPokedex.caughtStatusArray[param0->sortedPokedex.currentStatusIndex].species;
 }
 
 int PokedexSort_CurrentCaughtStatus(const PokedexSortData *param0)
 {
+    if (!PokedexSort_IsValidStatusIndex(param0, param0->sortedPokedex.currentStatusIndex)) {
+        return CS_UNENCOUNTERED;
+    }
+
     return param0->sortedPokedex.caughtStatusArray[param0->sortedPokedex.currentStatusIndex].caughtStatus;
 }
 

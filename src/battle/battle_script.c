@@ -10563,7 +10563,7 @@ static void BattleScript_CatchMonTask(SysTask *task, void *inData)
             dexEntryScreenParams.monSpriteMan = monSpriteMan;
             dexEntryScreenParams.heapID = HEAP_ID_BATTLE;
             dexEntryScreenParams.mon = BattleSystem_GetPartyPokemon(data->battleSys, battler, data->battleCtx->selectedPartySlot[battler]);
-            dexEntryScreenParams.hasNationalDex = IsNationalDexObtained(BattleSystem_GetPokedex(data->battleSys));
+            dexEntryScreenParams.hasNationalDex = TRUE;
             data->tmpPtr[1] = CharTransfer_PopTaskManager();
             data->tmpPtr[0] = ov21_021E8D48(&dexEntryScreenParams);
             data->seqNum = SEQ_CATCH_MON_START_FADE_TO_BLACK_FOR_ASK_NICKNAME;
