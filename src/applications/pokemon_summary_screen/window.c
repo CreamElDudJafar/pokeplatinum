@@ -12,7 +12,6 @@
 #include "applications/pokemon_summary_screen/sprites.h"
 
 #include "bg_window.h"
-#include "dexmode_checker.h"
 #include "font.h"
 #include "font_special_chars.h"
 #include "heap.h"
@@ -1045,7 +1044,7 @@ static void DrawInfoPageWindows(PokemonSummaryScreen *summaryScreen)
     Window_FillTilemap(&summaryScreen->extraWindows[SUMMARY_WINDOW_EXP], 0);
     Window_FillTilemap(&summaryScreen->extraWindows[SUMMARY_WINDOW_EXP_NEXT_LV], 0);
 
-    u32 dexNum = GetDexNumber(summaryScreen->data->dexMode, summaryScreen->monData.species);
+    u32 dexNum = summaryScreen->monData.species;
 
     if (dexNum != 0) {
         SetAndFormatNumberBuf(summaryScreen, PokemonSummary_Text_DexNumberTemplate, dexNum, 3, PADDING_MODE_ZEROES);

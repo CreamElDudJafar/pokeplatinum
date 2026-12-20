@@ -53,7 +53,7 @@ static void SaveInfo_SetValues(SaveInfo *saveInfo, const FieldSystem *fieldSyste
     saveInfo->mapLabelTextID = MapHeader_GetMapLabelTextID(curLocation->mapHeaderID);
 
     if (Pokedex_IsObtained(pokedex)) {
-        saveInfo->pokedexCount = Pokedex_CountSeen(pokedex);
+        saveInfo->pokedexCount = Pokedex_CountSeen_National(pokedex);
     } else {
         saveInfo->pokedexCount = 0;
     }

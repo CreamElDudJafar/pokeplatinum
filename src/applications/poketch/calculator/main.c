@@ -641,11 +641,7 @@ static void PlayResultSpeciesCry(PoketchCalculator *appData, const CalculatorVal
 
         pokedex = SaveData_GetPokedex(PoketchSystem_GetSaveData(appData->poketchSys));
 
-        if (Pokedex_IsNationalDexObtained(pokedex)) {
-            species = lookupValue;
-        } else {
-            species = Pokemon_NationalDexNumber(lookupValue);
-        }
+        species = lookupValue;
 
         if (species > 0 && species <= NATIONAL_DEX_COUNT && Pokedex_HasSeenSpecies(pokedex, species)) {
             PoketchSystem_PlayCry(species, 0);

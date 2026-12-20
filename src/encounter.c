@@ -895,9 +895,12 @@ static void UpdateGameRecords(FieldSystem *fieldSystem, FieldBattleDTO *dto)
         if (resultMask == BATTLE_RESULT_WIN) {
             GameRecords_IncrementTrainerScore(SaveData_GetGameRecords(fieldSystem->saveData), TRAINER_SCORE_EVENT_WON_WILD_BATTLE);
         } else if (resultMask == BATTLE_RESULT_CAPTURED_MON) {
-            // BUG: This always chooses slot 1 of a double-wild battle when the player has an AI partner,
-            // rather than choosing the Pokemon that was actually captured.
-            caughtMon = Party_GetPokemonBySlotIndex(dto->parties[BATTLER_ENEMY_1], 0);
+            int battler = BATTLER_ENEMY_1;
+            if (battleType == BATTLE_TYPE_AI_PARTNER && dto->caughtBattlerIdx == BATTLER_ENEMY_2) {
+                battler = BATTLER_ENEMY_2;
+            }
+
+            caughtMon = Party_GetPokemonBySlotIndex(dto->parties[battler], 0);
 
             if (GetDexNumber(0, Pokemon_GetValue(caughtMon, MON_DATA_SPECIES, NULL))) {
                 GameRecords_IncrementTrainerScore(SaveData_GetGameRecords(fieldSystem->saveData), TRAINER_SCORE_EVENT_CAPTURED_REGIONAL_MON);

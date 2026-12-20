@@ -750,7 +750,7 @@ static BOOL RenderContinueOption(MainMenuAppData *appData, enum MainMenuOption o
     PrintRightAlignedWithMargin(window->window, msgLoader, strTemplate, textColor, MainMenuOptions_Text_BadgeCount, TEXT_LINES(3));
 
     if (appData->pokedexObtained) {
-        SetTemplateNumberCustomFormatting(strTemplate, Pokedex_CountSeen(appData->pokedex));
+        SetTemplateNumberCustomFormatting(strTemplate, Pokedex_CountSeen_National(appData->pokedex));
         PrintRightAlignedWithMargin(window->window, msgLoader, strTemplate, textColor, MainMenuOptions_Text_SeenSpeciesCount, TEXT_LINES(4));
     }
 
